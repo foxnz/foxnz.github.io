@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A note for you · Sticky Frog</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#fdf6d8;color:#111;font-family:Archivo,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+  main{width:min(360px,100% - 32px);text-align:center}
+  .from{font-weight:800;font-size:12px;letter-spacing:.06em;opacity:.6;margin-bottom:14px}
+  .note{position:relative;text-align:left;min-height:150px;padding:22px 20px;border:2.5px solid #111;box-shadow:6px 6px 0 #111;
+        font:700 26px/1.2 Gaegu,cursive;word-wrap:break-word}
+  .note.ruled{background-image:repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.12) 31px 33px)}
+  .note.grid{background-image:linear-gradient(rgba(0,0,0,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.08) 1px,transparent 1px);background-size:18px 18px}
+  .note.dots{background-image:radial-gradient(rgba(0,0,0,.18) 1.4px,transparent 1.6px);background-size:16px 16px}
+  a.open{display:block;margin-top:34px;padding:16px;border-radius:12px;background:#111;color:#ffe03d;font-weight:900;text-decoration:none;box-shadow:3px 3px 0 #ff8a3d}
+  p{font:700 18px Gaegu,cursive;margin:16px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="from" id="from">FROM A FRIEND</div>
+  <div class="note" id="note">A note for you.</div>
+  <a class="open" id="open" href="#">Open in Sticky Frog</a>
+  <p>Sticky Frog · start the hard thing first</p>
+</main>
+<script>
+  // Everything is in the part after "#": it never reaches a server.
+  const q = new URLSearchParams(location.hash.slice(1));
+  const colors = {yellow:"#ffe03d", pink:"#ff9ec4", blue:"#6cc6ff", orange:"#ff9f45", green:"#a8e6a1", white:"#ffffff"};
+  const note = document.getElementById("note");
+  if (q.get("t")) note.textContent = q.get("t");
+  note.style.background = colors[q.get("c")] || colors.yellow;
+  if (["ruled","grid","dots"].includes(q.get("p"))) note.classList.add(q.get("p"));
+  if (q.get("f")) document.getElementById("from").textContent = "FROM " + q.get("f").toUpperCase();
+  document.getElementById("open").href = "stickyfrog://gift#" + location.hash.slice(1);
+</script>
+</body>
+</html>
