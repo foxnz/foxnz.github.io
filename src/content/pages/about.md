@@ -3,7 +3,7 @@ title: "About"
 description: "Mingming Zhang: AI engineer and PhD researcher in Auckland."
 ---
 
-I'm an AI engineer based in Auckland, New Zealand. I build LLM and RAG applications, agent workflows, and computer vision systems, and I care about checking that their output is actually right. I'm completing a PhD at the University of Auckland and am available full-time from February 2027.
+I'm an AI engineer based in Auckland, New Zealand. I build LLM and RAG applications, agent workflows, and computer vision systems, and I care about checking that their output is actually right. I'm completing a PhD at the University of Auckland.
 
 Contact: [itsmingmingzhang@gmail.com](mailto:itsmingmingzhang@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mingming-zhangg/) · [GitHub](https://github.com/foxnz)
 
@@ -17,8 +17,6 @@ My PhD is on **real-time weld quality assessment from combined machine vision an
   Real-time computer vision for weld quality (PhD project).
 - **AI Engineer Intern**, Agentic AI, Auckland · Aug – Oct 2026 \
   RAG pipelines, LLM workflows and agent workflows for an AI digital worker for accounting practices.
-- **Forward Deployed Engineer** (part-time), BeeBee AI, Auckland · Aug 2026 \
-  LLM workflows over customer documents, with answers traced back to their sources.
 
 ## Teaching & Service
 
