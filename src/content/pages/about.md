@@ -29,6 +29,11 @@ My PhD is on **real-time weld quality assessment from combined machine vision an
 - **PhD Student Representative**, Mechanical and Mechatronics Engineering, University of Auckland · 2024
 - **Content creator**: short videos explaining new AI and tech developments.
 
+## Awards
+
+- **NASA Space Apps Challenge**, Auckland · Oct 2025 \
+  2nd place in Auckland, recommended for global judging.
+
 ## Education
 
 - **PhD, Mechatronics Engineering**, University of Auckland · 2023 – 2027 (expected)
@@ -38,6 +43,8 @@ My PhD is on **real-time weld quality assessment from combined machine vision an
 
 ## Skills
 
-- **AI/ML:** LLM apps, RAG, vector databases, agent workflows, prompt engineering, PyTorch, OpenCV
-- **Engineering:** Python, Rust, C/C++, P2P networking, Docker, Git, SQL, FastAPI, Linux
-- **Data:** model evaluation, sensor and time-series data, dataset labelling, pandas, NumPy
+- **AI/ML:** LLM apps, RAG, agent workflows, vector databases, LLM evaluation, prompt engineering, PyTorch, OpenCV
+- **Engineering:** Python, TypeScript, Swift/SwiftUI (iOS, macOS), Rust, C/C++, FastAPI, React, Electron, Chrome extensions, SQL, Docker, Git, Linux
+- **Delivery:** test-driven development (XCUITest, snapshot tests, Vitest, Playwright), CI/CD (GitHub Actions, Xcode Cloud), TestFlight, AWS (S3, CloudFront), Xero API
+- **Product:** UX desk research, personas, interactive prototypes
+- **Data:** sensor and time-series data, dataset labelling, pandas, NumPy
