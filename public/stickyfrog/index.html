@@ -3,22 +3,289 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sticky Frog</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<title>Sticky Frog: start the hard thing first</title>
+<meta name="description" content="A sticky-note focus app for iPhone, iPad and Mac. Pick today's frog, tap play, and a little frog keeps you company while you do it.">
+<meta property="og:title" content="Sticky Frog">
+<meta property="og:description" content="Start the hard thing first. A sticky-note focus app for iPhone, iPad and Mac.">
+<meta property="og:image" content="https://foxnz.github.io/stickyfrog/media/today.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Gaegu:wght@700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#fdf6d8;color:#111;font-family:Archivo,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
-  main{width:min(380px,100% - 32px)}
-  h1{font-weight:900;font-size:44px;margin:0 0 6px;letter-spacing:-.02em}
-  p{font:700 22px/1.3 Gaegu,cursive;margin:0 0 14px}
-  .note{background:#ffe03d;border:2.5px solid #111;box-shadow:6px 6px 0 #111;padding:20px;font:700 24px Gaegu,cursive;margin:26px 0}
+  :root{--paper:#fdf6d8;--ink:#111;--muted:#4b4b4b;--yellow:#ffe03d;--pink:#ff8fb3;--blue:#69cfff;--green:#bff0cf}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.55 Archivo,system-ui,sans-serif;overflow-x:hidden}
+  a{color:inherit}
+  img,video{display:block;max-width:100%}
+  .wrap{width:min(1080px,100% - 32px);margin:0 auto}
+  .hand{font-family:Gaegu,cursive;font-weight:700}
+  h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
+  h2{font-size:clamp(32px,5vw,48px)}
+  p{margin:0}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;text-decoration:none}
+  .brand span{font-size:28px}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:800;font-size:16px}
+  nav ul a{text-decoration:none}
+  @media (max-width:640px){nav ul{display:none}}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:800;font-size:17px;padding:14px 22px;border-radius:14px;text-decoration:none;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--yellow)}
+  .btn.light{background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+  .note{border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px 20px}
+  .tag{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:6px}
+
+  /* The screenshots come from the app's screenshot tests (no status bar), so a plain rounded frame. */
+  .phone{width:min(300px,78vw);border:9px solid var(--ink);border-radius:42px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--ink);flex:none}
+  .phone img,.phone video{width:100%;height:auto;aspect-ratio:600/1298;object-fit:cover}
+  .phone.sm{width:min(220px,40vw);border-width:7px;border-radius:32px;box-shadow:7px 7px 0 var(--ink)}
+  .tablet{width:min(400px,86vw);border:11px solid var(--ink);border-radius:30px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--ink)}
+
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:40px 0 80px}
+  .hero h1{font-size:clamp(46px,8vw,84px);margin-top:18px}
+  .hero .lead{font-size:21px;color:var(--muted);margin:20px 0 28px;max-width:32ch}
+  .hero .lead b{color:var(--ink)}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .avail{margin-top:18px;font-size:15px;color:var(--muted)}
+  .hero-art{position:relative;display:flex;justify-content:center}
+  .hero-art .stick{position:absolute;left:-14px;bottom:60px;transform:rotate(-6deg);background:var(--yellow);font-size:26px;width:200px}
+  @media (max-width:820px){.hero{grid-template-columns:1fr;gap:40px;padding-top:16px}.hero-art .stick{left:0;bottom:-20px;width:170px;font-size:22px}}
+
+  section{padding:72px 0}
+  .center{text-align:center}
+  .kicker{font-size:22px;margin-top:10px;color:var(--muted)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;text-align:left}
+  .steps .note{font-size:17px}
+  .steps .note:nth-child(1){background:var(--yellow);transform:rotate(-1.5deg)}
+  .steps .note:nth-child(2){background:var(--pink);transform:rotate(1deg)}
+  .steps .note:nth-child(3){background:var(--blue);transform:rotate(-.5deg)}
+  .steps b{display:block;font-family:Gaegu,cursive;font-size:30px;line-height:1.1;margin-bottom:6px}
+  @media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .feature.flip .text{order:2}
+  .feature h2{margin-top:14px}
+  .feature .text p{color:var(--muted);margin-top:14px;font-size:19px}
+  .feature ul{margin:18px 0 0;padding:0;list-style:none}
+  .feature li{padding-left:28px;position:relative;margin:8px 0}
+  .feature li::before{content:"✓";position:absolute;left:0;font-weight:900}
+  .shots{display:flex;justify-content:center;gap:18px;align-items:flex-end}
+  .shots .phone.sm:nth-child(2){transform:translateY(-28px)}
+  .caption{font-size:14px;color:var(--muted);text-align:center;margin-top:16px}
+  @media (max-width:820px){.feature{grid-template-columns:1fr;gap:36px}.feature.flip .text{order:0}}
+
+  .band{background:var(--ink);color:var(--paper)}
+  .band .tag{background:var(--yellow);color:var(--ink)}
+  .band .feature .text p,.band .caption{color:#d9d3b8}
+  .band .phone{border-color:#333;box-shadow:10px 10px 0 var(--yellow)}
+
+  .themes{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+  .themes figure{margin:0;text-align:center}
+  .themes figcaption{font-family:Gaegu,cursive;font-size:22px;margin-top:12px}
+
+  .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+  .chip{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:16px}
+  .chip b{display:block}
+  @media (max-width:520px){.chips{grid-template-columns:1fr}}
+
+  .privacy{background:var(--green);max-width:760px;margin:0 auto;font-size:19px}
+  .privacy h2{font-size:34px}
+  .privacy ul{margin:14px 0 0;padding-left:22px}
+  .privacy li{margin:6px 0}
+  .faq{max-width:760px;margin:56px auto 0}
+  .faq h2{margin-bottom:24px}
+  details{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:16px 20px;margin-bottom:14px}
+  summary{font-weight:800;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;font-weight:900}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px;color:var(--muted)}
+
+  .final{background:var(--yellow);text-align:center;transform:rotate(-1deg);width:min(640px,100% - 32px);margin:0 auto;padding:40px 24px}
+  .final h2{margin-bottom:12px}
+  footer{padding:56px 0 40px;font-size:15px;color:var(--muted);text-align:center}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+
+<header class="wrap">
+  <nav>
+    <a class="brand" href="#"><span aria-hidden="true">🐸</span>Sticky Frog</a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+
 <main>
-  <h1>Sticky Frog</h1>
-  <p>Start the hard thing first.</p>
-  <div class="note">One sticky note for today's frog. Tap ▶, and a little frog sits with you while you do it.</div>
-  <p>For iPhone. Coming soon to the App Store.</p>
+  <!-- Hero: one sentence of promise, the main screen, one action -->
+  <div class="wrap hero">
+    <div>
+      <span class="tag">Coming soon</span>
+      <h1>Start the hard thing first.</h1>
+      <p class="lead">A sticky-note focus app built on <b>Eat That Frog!</b> Pick the one task you've been putting off, tap ▶, and a little frog keeps you company while you do it.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:itsmingmingzhang@gmail.com?subject=Sticky%20Frog%20early%20access">Email for early access</a>
+        <a class="btn light" href="#how">See how it works</a>
+      </div>
+      <p class="avail">For iPhone, iPad and Mac. Coming to the App Store.</p>
+    </div>
+    <div class="hero-art">
+      <div class="phone"><img src="media/today.webp" alt="Today in Sticky Frog: today's frog, Finish portfolio page 3, as a yellow sticky note at the top, with two more notes, each with a play button" width="600" height="1298"></div>
+      <div class="note stick hand" aria-hidden="true">Eat the frog first. 🐸</div>
+    </div>
+  </div>
+
+  <!-- How it works: three short steps in text; the screens follow -->
+  <section id="how">
+    <div class="wrap center">
+      <h2>Three taps to start.</h2>
+      <p class="kicker hand">Starting is the hard part, so that's what it makes easy.</p>
+      <div class="steps">
+        <div class="note"><b>1. Pick today's frog</b>The one task that matters most, and the one you most want to avoid.</div>
+        <div class="note"><b>2. Tap ▶</b>Focus for 5, 15, 25, 45 or 60 minutes. One note on screen, nothing else.</div>
+        <div class="note"><b>3. Eat it</b>The frog sits with you, a kind word every few minutes, and a stamp when it's done.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A focus session is a flow, so it gets a short looping clip rather than a still -->
+  <section class="band" id="features">
+    <div class="wrap feature">
+      <div class="text">
+        <span class="tag">Focus</span>
+        <h2>You're not doing it alone.</h2>
+        <p>Long work feels lonely, and that's when people quit. While the timer runs, your own words and your friends' words show up one at a time, and the frog reads, writes or drinks tea beside you.</p>
+        <ul>
+          <li>Pause, end early, or take a 5-minute break</li>
+          <li>The timer on your lock screen as a Live Activity</li>
+          <li>"Time's up. We did it!" and a stamp on the note</li>
+        </ul>
+      </div>
+      <div>
+        <div class="shots">
+          <div class="phone">
+            <video src="media/focus-loop.mp4" poster="media/today.webp" autoplay muted loop playsinline width="600" height="1298" aria-label="A focus session: today's notes, the timer counting down, time's up, and the notes stamped done"></video>
+          </div>
+        </div>
+        <p class="caption">Today → focus → time's up → done</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Still screens: what each page looks like -->
+  <section>
+    <div class="wrap feature flip">
+      <div class="text">
+        <span class="tag">Plan</span>
+        <h2>Plan the week by dragging notes.</h2>
+        <p>Hold a note and move it to another day, to Tomorrow, or onto a tab. The others slide aside, and a dashed outline shows where it will land. Frogs always stay first.</p>
+        <ul>
+          <li>Today, Week, Month and an Inbox for later</li>
+          <li>Unfinished notes wait in Earlier, never lost</li>
+          <li>Every-day notes and reminders, like Reminders</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <div class="phone sm"><img src="media/week-drag.webp" alt="The week page while a note is dragged: the other notes have moved aside and a dashed outline marks where it will land" width="600" height="1298" loading="lazy"></div>
+        <div class="phone sm"><img src="media/month.webp" alt="The month page with notes for this week, next week, this month and the Inbox" width="600" height="1298" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:24px">
+    <div class="wrap feature">
+      <div class="text">
+        <span class="tag">Words</span>
+        <h2>Words for hard moments, from friends.</h2>
+        <p>Keep short lines that help you keep going: your own, built-in ones, and ones friends send you. Send a note or a word as a picture with a QR code, or as a link. It opens straight in their app, signed with your name.</p>
+      </div>
+      <div class="shots">
+        <div class="phone sm"><img src="media/words.webp" alt="The Words page: your own words, words from friends, and built-in words, each as a signed sticky note" width="600" height="1298" loading="lazy"></div>
+        <div class="phone sm"><img src="media/gift.webp" alt="A gift from a friend, Proud of you. Go eat that frog!, with Add to Today, Add to Inbox and Add to Words" width="600" height="1298" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:24px">
+    <div class="wrap feature flip">
+      <div class="text">
+        <span class="tag">Progress</span>
+        <h2>Count frogs, not hours.</h2>
+        <p>The frog page shows how many frogs you've eaten this week, this month and ever, how long you focused, and your streak. Missed a day? Small steps still count.</p>
+      </div>
+      <div class="shots"><div class="phone"><img src="media/frogs.webp" alt="The frog page: 4 frogs eaten this week, 2 hours 45 minutes focused, a 5-day streak, and the notes done" width="600" height="1298" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <!-- The same screen in four looks: easiest to compare side by side -->
+  <section class="center">
+    <div class="wrap">
+      <h2>Make it yours.</h2>
+      <p class="kicker hand">Four looks, handwriting fonts, and text that grows with your settings.</p>
+      <div class="themes">
+        <figure><div class="phone sm"><img src="media/theme-pop.webp" alt="Today in the Pop look: bright notes on white" width="600" height="1298" loading="lazy"></div><figcaption>Pop</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/theme-desk.webp" alt="Today in the Desk look: softer notes on a warm background" width="600" height="1298" loading="lazy"></div><figcaption>Desk</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/theme-quiet.webp" alt="Today in the Quiet look: pale notes" width="600" height="1298" loading="lazy"></div><figcaption>Quiet</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/theme-lamp.webp" alt="Today in the Lamp look: notes on a dark background" width="600" height="1298" loading="lazy"></div><figcaption>Lamp</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div class="text">
+        <span class="tag">Everywhere</span>
+        <h2>iPhone, iPad and Mac, in sync.</h2>
+        <p>Your notes follow you through iCloud. No account, nothing to set up.</p>
+        <div class="chips">
+          <div class="chip"><b>iCloud sync</b>Edits from every device are kept</div>
+          <div class="chip"><b>Widget</b>Today's frog on your Home Screen</div>
+          <div class="chip"><b>Live Activity</b>The timer on your lock screen</div>
+          <div class="chip"><b>Reminders</b>Your frog in the morning, a nudge to plan tomorrow at night</div>
+        </div>
+      </div>
+      <div class="shots"><div class="tablet"><img src="media/padwords.webp" alt="Sticky Frog on iPad: a sidebar with Today, Week, Month and Words, and the Words page full of signed sticky notes" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="note privacy">
+        <h2>Private by design.</h2>
+        <ul>
+          <li>No account and no sign-in.</li>
+          <li>No ads, no analytics, no tracking.</li>
+          <li>Your notes stay on your devices and in your own iCloud.</li>
+          <li>Gifts travel inside the link itself. No server ever sees them.</li>
+        </ul>
+      </div>
+
+      <div class="faq" id="faq">
+        <h2 class="center">Questions</h2>
+        <details><summary>What's a "frog"?</summary><p>From Brian Tracy's book <i>Eat That Frog!</i>: your frog is the most important task of the day, usually the one you most want to put off. Do it first and the rest of the day gets easier. Any note can be a frog, and a day can have more than one.</p></details>
+        <details><summary>Is it a Pomodoro timer?</summary><p>It has a timer, but the point is getting started and not feeling alone. You choose 5 to 60 minutes for each note, and you get a kind word instead of a score.</p></details>
+        <details><summary>Which devices does it run on?</summary><p>iPhone and iPad with iOS 18 or later, and Mac with macOS 15 or later.</p></details>
+        <details><summary>When can I get it?</summary><p>Sticky Frog is being tested now and is coming to the App Store. Email to hear when it's out, or to try it early.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. Sync uses your own iCloud. Without iCloud, each device works on its own.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:24px">
+    <div class="note final">
+      <h2>Your frog is waiting.</h2>
+      <p class="hand" style="font-size:24px;margin-bottom:22px">Small steps still count.</p>
+      <a class="btn" href="mailto:itsmingmingzhang@gmail.com?subject=Sticky%20Frog%20early%20access">Email for early access</a>
+    </div>
+  </section>
 </main>
+
+<footer class="wrap">
+  <p>Made in Auckland by <a href="https://foxnz.github.io/">Mingming Zhang</a>. Support: <a href="mailto:itsmingmingzhang@gmail.com?subject=Sticky%20Frog">itsmingmingzhang@gmail.com</a></p>
+</footer>
 </body>
 </html>
