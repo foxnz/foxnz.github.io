@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6840811392">
 <title>Sticky Frog: start the hard thing first</title>
-<meta name="description" content="A sticky-note focus app for iPhone, iPad and Mac. Pick today's frog, tap play, and a little frog keeps you company while you do it.">
+<meta name="description" content="A sticky-note focus app for iPhone, iPad, Mac and Apple Watch. Pick today's frog, tap play, and a little frog keeps you company while you do it.">
 <meta property="og:title" content="Sticky Frog">
-<meta property="og:description" content="Start the hard thing first. A sticky-note focus app for iPhone, iPad and Mac.">
-<meta property="og:image" content="https://foxnz.github.io/stickyfrog/media/today.webp">
+<meta property="og:description" content="Start the hard thing first. A free sticky-note focus app for iPhone, iPad, Mac and Apple Watch.">
+<meta property="og:image" content="https://foxnz.github.io/stickyfrog/media/iphone-today.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Gaegu:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +36,7 @@
   .note{border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px 20px}
   .tag{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:6px}
 
-  /* The screenshots come from the app's screenshot tests (no status bar), so a plain rounded frame. */
+  /* The screenshots are whole screens, so a plain rounded frame. */
   .phone{width:min(300px,78vw);border:9px solid var(--ink);border-radius:42px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--ink);flex:none}
   .phone img,.phone video{width:100%;height:auto;aspect-ratio:600/1298;object-fit:cover}
   .phone.sm{width:min(220px,40vw);border-width:7px;border-radius:32px;box-shadow:7px 7px 0 var(--ink)}
@@ -124,17 +125,17 @@
   <!-- Hero: one sentence of promise, the main screen, one action -->
   <div class="wrap hero">
     <div>
-      <span class="tag">Coming soon</span>
+      <span class="tag">Free</span>
       <h1>Start the hard thing first.</h1>
       <p class="lead">A sticky-note focus app built on <b>Eat That Frog!</b> Pick the one task you've been putting off, tap ▶, and a little frog keeps you company while you do it.</p>
       <div class="cta">
-        <a class="btn" href="mailto:itsmingmingzhang@gmail.com?subject=Sticky%20Frog%20early%20access">Email for early access</a>
+        <a class="btn" href="https://apps.apple.com/app/id6840811392">Get it on the App Store</a>
         <a class="btn light" href="#how">See how it works</a>
       </div>
-      <p class="avail">For iPhone, iPad and Mac. Coming to the App Store.</p>
+      <p class="avail">For iPhone, iPad, Mac and Apple Watch. In English and Chinese. No ads.</p>
     </div>
     <div class="hero-art">
-      <div class="phone"><img src="media/today.webp" alt="Today in Sticky Frog: today's frog, Finish portfolio page 3, as a yellow sticky note at the top, with two more notes, each with a play button" width="600" height="1298"></div>
+      <div class="phone"><img src="media/iphone-today.webp" alt="Today in Sticky Frog: three sticky notes, Finish portfolio page 3, Reply to Prof. Lee and Read 20 pages, each with a play button, and the Inbox below" width="600" height="1298"></div>
       <div class="note stick hand" aria-hidden="true">Eat the frog first. 🐸</div>
     </div>
   </div>
@@ -152,7 +153,7 @@
     </div>
   </section>
 
-  <!-- A focus session is a flow, so it gets a short looping clip rather than a still -->
+  <!-- Focus: one note, the timer and a kind word -->
   <section class="band" id="features">
     <div class="wrap feature">
       <div class="text">
@@ -168,10 +169,10 @@
       <div>
         <div class="shots">
           <div class="phone">
-            <video src="media/focus-loop.mp4" poster="media/today.webp" autoplay muted loop playsinline width="600" height="1298" aria-label="A focus session: today's notes, the timer counting down, time's up, and the notes stamped done"></video>
+            <img src="media/iphone-focus.webp" alt="Focusing on Finish portfolio page 3: the timer at 24:57, Pause and End, and the frog reading beside a word, You've done hard things before." width="600" height="1298" loading="lazy">
           </div>
         </div>
-        <p class="caption">Today → focus → time's up → done</p>
+        <p class="caption">One note, the timer, and a kind word</p>
       </div>
     </div>
   </section>
@@ -181,17 +182,17 @@
     <div class="wrap feature flip">
       <div class="text">
         <span class="tag">Plan</span>
-        <h2>Plan the week by dragging notes.</h2>
-        <p>Hold a note and move it to another day, to Tomorrow, or onto a tab. The others slide aside, and a dashed outline shows where it will land. Frogs always stay first.</p>
+        <h2>Plan tomorrow by dragging notes.</h2>
+        <p>Hold a note and move it to Today, Tomorrow or the Inbox. The others slide aside, and a dashed outline shows where it will land.</p>
         <ul>
-          <li>Today, Week, Month and an Inbox for later</li>
-          <li>Unfinished notes wait in Earlier, never lost</li>
-          <li>Every-day notes and reminders, like Reminders</li>
+          <li>Inbox, Today and Tomorrow. No dates to manage</li>
+          <li>Unfinished notes wait under From previous days, never lost</li>
+          <li>Every-day notes come back each morning</li>
         </ul>
       </div>
       <div class="shots">
-        <div class="phone sm"><img src="media/week-drag.webp" alt="The week page while a note is dragged: the other notes have moved aside and a dashed outline marks where it will land" width="600" height="1298" loading="lazy"></div>
-        <div class="phone sm"><img src="media/month.webp" alt="The month page with notes for this week, next week, this month and the Inbox" width="600" height="1298" loading="lazy"></div>
+        <div class="phone sm"><img src="media/iphone-tomorrow.webp" alt="The Tomorrow page: Book the dentist planned for tomorrow, and the Inbox below to drag notes from" width="600" height="1298" loading="lazy"></div>
+        <div class="phone sm"><img src="media/previous-days.webp" alt="Today with From previous days below: notes left from 27 and 28 November, with Add to Today and Add to Inbox" width="600" height="1298" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -204,7 +205,7 @@
         <p>Keep short lines that help you keep going: your own, built-in ones, and ones friends send you. Send a note or a word as a picture with a QR code, or as a link. It opens straight in their app, signed with your name.</p>
       </div>
       <div class="shots">
-        <div class="phone sm"><img src="media/words.webp" alt="The Words page: your own words, words from friends, and built-in words, each as a signed sticky note" width="600" height="1298" loading="lazy"></div>
+        <div class="phone sm"><img src="media/iphone-words.webp" alt="The Words page: groups Mine, From friends and Built-in, each shown while focusing, with signed sticky notes" width="600" height="1298" loading="lazy"></div>
         <div class="phone sm"><img src="media/gift.webp" alt="A gift from a friend, Proud of you. Go eat that frog!, with Add to Today, Add to Inbox and Add to Words" width="600" height="1298" loading="lazy"></div>
       </div>
     </div>
@@ -215,9 +216,9 @@
       <div class="text">
         <span class="tag">Progress</span>
         <h2>Count frogs, not hours.</h2>
-        <p>The frog page shows how many frogs you've eaten this week, this month and ever, how long you focused, and your streak. Missed a day? Small steps still count.</p>
+        <p>Finish any note and the day's frog is eaten. The frog page counts those days this week, this month and ever, how long you focused, and your streak. Missed a day? Small steps still count.</p>
       </div>
-      <div class="shots"><div class="phone"><img src="media/frogs.webp" alt="The frog page: 4 frogs eaten this week, 2 hours 45 minutes focused, a 5-day streak, and the notes done" width="600" height="1298" loading="lazy"></div></div>
+      <div class="shots"><div class="phone"><img src="media/iphone-frogs.webp" alt="The frog page: 1 day with a frog this week, Friday's frog filled in, and the 5 notes done, stamped Frog eaten or Done" width="600" height="1298" loading="lazy"></div></div>
     </div>
   </section>
 
@@ -227,10 +228,10 @@
       <h2>Make it yours.</h2>
       <p class="kicker hand">Four looks, handwriting fonts, and text that grows with your settings.</p>
       <div class="themes">
-        <figure><div class="phone sm"><img src="media/theme-pop.webp" alt="Today in the Pop look: bright notes on white" width="600" height="1298" loading="lazy"></div><figcaption>Pop</figcaption></figure>
-        <figure><div class="phone sm"><img src="media/theme-desk.webp" alt="Today in the Desk look: softer notes on a warm background" width="600" height="1298" loading="lazy"></div><figcaption>Desk</figcaption></figure>
-        <figure><div class="phone sm"><img src="media/theme-quiet.webp" alt="Today in the Quiet look: pale notes" width="600" height="1298" loading="lazy"></div><figcaption>Quiet</figcaption></figure>
-        <figure><div class="phone sm"><img src="media/theme-lamp.webp" alt="Today in the Lamp look: notes on a dark background" width="600" height="1298" loading="lazy"></div><figcaption>Lamp</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/look-pop.webp" alt="Today in the Pop look: bright notes on white" width="600" height="1298" loading="lazy"></div><figcaption>Pop</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/look-desk.webp" alt="Today in the Desk look: softer notes on a warm background" width="600" height="1298" loading="lazy"></div><figcaption>Desk</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/look-quiet.webp" alt="Today in the Quiet look: pale notes" width="600" height="1298" loading="lazy"></div><figcaption>Quiet</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/look-lamp.webp" alt="Today in the Lamp look: notes on a dark background" width="600" height="1298" loading="lazy"></div><figcaption>Lamp</figcaption></figure>
       </div>
     </div>
   </section>
@@ -239,16 +240,16 @@
     <div class="wrap feature">
       <div class="text">
         <span class="tag">Everywhere</span>
-        <h2>iPhone, iPad and Mac, in sync.</h2>
+        <h2>iPhone, iPad, Mac and Apple Watch, in sync.</h2>
         <p>Your notes follow you through iCloud. No account, nothing to set up.</p>
         <div class="chips">
-          <div class="chip"><b>iCloud sync</b>Edits from every device are kept</div>
-          <div class="chip"><b>Widget</b>Today's frog on your Home Screen</div>
-          <div class="chip"><b>Live Activity</b>The timer on your lock screen</div>
-          <div class="chip"><b>Reminders</b>Your frog in the morning, a nudge to plan tomorrow at night</div>
+          <div class="chip"><b>iCloud sync</b>Notes from every device are kept</div>
+          <div class="chip"><b>Widgets</b>Today's note on your Home Screen and Lock Screen</div>
+          <div class="chip"><b>Live Activity</b>The time left on your Lock Screen</div>
+          <div class="chip"><b>Nudges</b>Your frog in the morning, a nudge to plan tomorrow at night</div>
         </div>
       </div>
-      <div class="shots"><div class="tablet"><img src="media/padwords.webp" alt="Sticky Frog on iPad: a sidebar with Today, Week, Month and Words, and the Words page full of signed sticky notes" loading="lazy"></div></div>
+      <div class="shots"><div class="tablet"><img src="media/ipad-words.webp" alt="Sticky Frog on iPad: a sidebar with Inbox, Today, Tomorrow and Words, and the Words page full of signed sticky notes" loading="lazy"></div></div>
     </div>
   </section>
 
@@ -260,16 +261,17 @@
           <li>No account and no sign-in.</li>
           <li>No ads, no analytics, no tracking.</li>
           <li>Your notes stay on your devices and in your own iCloud.</li>
-          <li>Gifts travel inside the link itself. No server ever sees them.</li>
+          <li>Gifts travel inside the link itself. The app and this site never receive them.</li>
         </ul>
+        <p style="margin-top:14px"><a href="privacy/">Privacy policy</a></p>
       </div>
 
       <div class="faq" id="faq">
         <h2 class="center">Questions</h2>
-        <details><summary>What's a "frog"?</summary><p>From Brian Tracy's book <i>Eat That Frog!</i>: your frog is the most important task of the day, usually the one you most want to put off. Do it first and the rest of the day gets easier. Any note can be a frog, and a day can have more than one.</p></details>
-        <details><summary>Is it a Pomodoro timer?</summary><p>It has a timer, but the point is getting started and not feeling alone. You choose 5 to 60 minutes for each note, and you get a kind word instead of a score.</p></details>
-        <details><summary>Which devices does it run on?</summary><p>iPhone and iPad with iOS 18 or later, and Mac with macOS 15 or later.</p></details>
-        <details><summary>When can I get it?</summary><p>Sticky Frog is being tested now and is coming to the App Store. Email to hear when it's out, or to try it early.</p></details>
+        <details><summary>What's a "frog"?</summary><p>From Brian Tracy's book <i>Eat That Frog!</i>: your frog is the most important task of the day, usually the one you most want to put off. Do it first and the rest of the day gets easier. In the app, the first note you finish each day eats the frog.</p></details>
+        <details><summary>Is it a Pomodoro timer?</summary><p>It has a timer, but the point is getting started and not feeling alone. You choose the minutes for each note, and you get a kind word instead of a score.</p></details>
+        <details><summary>Which devices does it run on?</summary><p>iPhone and iPad with iOS 18 or later, Mac with macOS 15 or later, and Apple Watch with watchOS 11 or later (it comes with the iPhone app).</p></details>
+        <details><summary>What does it cost?</summary><p>Nothing. Sticky Frog is free on the <a href="https://apps.apple.com/app/id6840811392">App Store</a>, with no ads and no in-app purchases.</p></details>
         <details><summary>Do I need an account?</summary><p>No. Sync uses your own iCloud. Without iCloud, each device works on its own.</p></details>
       </div>
     </div>
@@ -279,13 +281,13 @@
     <div class="note final">
       <h2>Your frog is waiting.</h2>
       <p class="hand" style="font-size:24px;margin-bottom:22px">Small steps still count.</p>
-      <a class="btn" href="mailto:itsmingmingzhang@gmail.com?subject=Sticky%20Frog%20early%20access">Email for early access</a>
+      <a class="btn" href="https://apps.apple.com/app/id6840811392">Get it on the App Store</a>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>Made in Auckland by <a href="https://foxnz.github.io/">Mingming Zhang</a>. Support: <a href="mailto:itsmingmingzhang@gmail.com?subject=Sticky%20Frog">itsmingmingzhang@gmail.com</a></p>
+  <p>Made in Auckland by <a href="https://foxnz.github.io/">Mingming Zhang</a>. Support: <a href="mailto:itsmingmingzhang@gmail.com?subject=Sticky%20Frog">itsmingmingzhang@gmail.com</a> · <a href="privacy/">Privacy</a></p>
 </footer>
 </body>
 </html>
