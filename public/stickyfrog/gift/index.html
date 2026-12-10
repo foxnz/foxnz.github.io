@@ -6,7 +6,8 @@
 <title>A note for you · Sticky Frog</title>
 <meta name="robots" content="noindex">
 <meta name="apple-itunes-app" content="app-id=6840811392">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<!-- The fonts come in when they come: where Google is slow or blocked, the note must not wait for them. -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Gaegu:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   body{margin:0;background:#fdf6d8;color:#111;font-family:Archivo,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
   main{width:min(360px,100% - 32px);text-align:center}
@@ -26,19 +27,30 @@
   <div class="from" id="from">FROM A FRIEND</div>
   <div class="note" id="note">A note for you.</div>
   <a class="open" id="open" href="#">Open in Sticky Frog</a>
-  <a class="get" href="https://apps.apple.com/app/id6840811392">No app yet? Get it free · 免费下载</a>
-  <p>Sticky Frog · start the hard thing first</p>
+  <a class="get" id="get" href="https://apps.apple.com/app/id6840811392">No app yet? Get it free</a>
+  <p id="line">Sticky Frog · start the hard thing first</p>
 </main>
 <script>
   // Everything is in the part after "#": it never reaches a server.
-  const q = new URLSearchParams(location.hash.slice(1));
+  // The app writes a plus sign as it is ("C++"); URLSearchParams would read it as a space.
+  const q = new URLSearchParams(location.hash.slice(1).replace(/\+/g, "%2B"));
   const colors = {yellow:"#ffe03d", pink:"#ff9ec4", blue:"#6cc6ff", orange:"#ff9f45", green:"#a8e6a1", white:"#ffffff"};
   const note = document.getElementById("note");
+  // In the reader's own language: Chinese or English. The words are the app's own (Localizable.xcstrings).
+  const zh = /^zh\b/i.test(navigator.language);
+  if (zh) {
+    document.documentElement.lang = "zh-Hans";
+    document.title = "送你一张便利贴 · Sticky Frog";
+    for (const [id, words] of Object.entries({from: "来自朋友", note: "送你一张便利贴。", open: "在 Sticky Frog 中打开",
+                                              get: "还没有 app？免费下载", line: "Sticky Frog · 先做最难的事"}))
+      document.getElementById(id).textContent = words;
+  }
   if (q.get("t")) note.textContent = q.get("t");
   note.style.background = colors[q.get("c")] || colors.yellow;
   if (["ruled","grid","dots"].includes(q.get("p"))) note.classList.add(q.get("p"));
-  if (q.get("f")) document.getElementById("from").textContent = "FROM " + q.get("f").toUpperCase();
+  if (q.get("f")) document.getElementById("from").textContent = zh ? "来自 " + q.get("f") : "FROM " + q.get("f").toUpperCase();
   document.getElementById("open").href = "stickyfrog://gift#" + location.hash.slice(1);
+  addEventListener("hashchange", () => location.reload()); // another gift opened in the same tab
 </script>
 </body>
 </html>
