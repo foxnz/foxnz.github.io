@@ -28,6 +28,7 @@
   <div class="note" id="note">A note for you.</div>
   <a class="open" id="open" href="#">Open in Sticky Frog</a>
   <a class="get" id="get" href="https://apps.apple.com/app/id6840811392">No app yet? Get it free</a>
+  <p id="wechat" hidden>Didn't open? Tap ··· at the top right, then open in the browser</p>
   <p id="line">Sticky Frog · start the hard thing first</p>
 </main>
 <script>
@@ -42,7 +43,7 @@
     document.documentElement.lang = "zh-Hans";
     document.title = "送你一张便利贴 · Sticky Frog";
     for (const [id, words] of Object.entries({from: "来自朋友", note: "送你一张便利贴。", open: "在 Sticky Frog 中打开",
-                                              get: "还没有 app？免费下载", line: "Sticky Frog · 先做最难的事"}))
+                                              get: "还没有 app？免费下载", wechat: "打不开？点右上角 ···，选择在浏览器打开", line: "Sticky Frog · 先做最难的事"}))
       document.getElementById(id).textContent = words;
   }
   if (q.get("t")) note.textContent = q.get("t");
@@ -50,6 +51,7 @@
   if (["ruled","grid","dots"].includes(q.get("p"))) note.classList.add(q.get("p"));
   if (q.get("f")) document.getElementById("from").textContent = zh ? "来自 " + q.get("f") : "FROM " + q.get("f").toUpperCase();
   document.getElementById("open").href = "stickyfrog://gift#" + location.hash.slice(1);
+  document.getElementById("wechat").hidden = !/MicroMessenger/i.test(navigator.userAgent); // WeChat doesn't open apps from a page
   addEventListener("hashchange", () => location.reload()); // another gift opened in the same tab
 </script>
 </body>
