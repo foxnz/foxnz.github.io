@@ -85,6 +85,31 @@
   .pics.two .phone:last-child{margin-top:56px}
   @media(max-width:820px){.row{grid-template-columns:1fr}.row.flip .text{order:0}.pics.two .phone{border-radius:28px}}
 
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chips button{font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer}
+  .chips button:hover{border-color:var(--accent)}
+  .chips [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#101113)}
+  .plan{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:26px 28px 12px}
+  .plan[hidden]{display:none}
+  .goal{font-size:clamp(24px,2.6vw,30px);font-weight:800;line-height:1.2;padding-bottom:18px}
+  .item{display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:center;border-top:1px solid var(--line);padding:16px 0;font-size:19px;line-height:1.35}
+  .item i{width:24px;height:24px;border:2px solid var(--muted);border-radius:6px}
+  .item i.round{border-radius:50%}
+  .item small{font-size:16px;color:var(--muted)}
+  .year{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin-top:clamp(40px,5vw,64px)}
+  .year svg{display:block;width:100%;height:auto;overflow:visible}
+  .year rect{fill:light-dark(#e6e9ee,#2a2d31)}
+  .year .on{fill:var(--accent)}
+  .year text{font-size:10px;fill:var(--muted)}
+  .under{margin-top:20px;color:var(--muted);font-size:18px}
+  @media(max-width:820px){.year{grid-template-columns:1fr}}
+  @media(max-width:480px){.item{grid-template-columns:24px 1fr}.item small{grid-column:2;margin-top:-12px}}
+  @media(prefers-reduced-motion:no-preference){.year .on{animation:lit .3s ease-out both;animation-delay:calc(var(--d)*4ms)}@keyframes lit{from{fill:light-dark(#e6e9ee,#2a2d31)}}}
+
+  .last .wrap{display:grid;justify-items:center;text-align:center}
+  .last .soon::before{content:none}
+  .last img{width:96px;border-radius:22px;margin-bottom:26px}
+
   .mac{margin-top:48px;filter:drop-shadow(0 22px 44px rgb(30 45 70/.22))}
   .others{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,4vw,56px);align-items:center;margin-top:56px}
   .tablet{border:12px solid light-dark(#17181a,#3a3d42);border-radius:28px;overflow:hidden}
@@ -121,6 +146,7 @@
 <header class="wrap">
   <nav>
     <a class="brand" href="./"><img src="media/icon.png" alt="" width="38" height="38"><span class="en">Daily Inch</span><span class="zh" lang="zh-Hans">日进</span></a>
+    <a class="jump" href="#newyear"><span class="en">New year</span><span class="zh" lang="zh-Hans">新年目标</span></a>
     <a class="jump" href="#features"><span class="en">What it does</span><span class="zh" lang="zh-Hans">功能</span></a>
     <a class="jump" href="#questions"><span class="en">Questions</span><span class="zh" lang="zh-Hans">常见问题</span></a>
     <button type="button" id="lang"><span class="en">中文</span><span class="zh" lang="zh-Hans">English</span></button>
@@ -132,8 +158,8 @@
     <div class="say">
       <h1><span class="en">Big goals,<br>an inch a day.</span><span class="zh" lang="zh-Hans">大目标，<br>一天进一寸。</span></h1>
       <p class="en lead">Daily Inch is a quiet to-do list with habits and goals built in. Do the small thing today, and watch the days add up.</p><p class="zh lead" lang="zh-Hans">日进是一张安静的待办清单，也管习惯和目标。今天做一件小事，看它一天天积累起来。</p>
-      <!-- Once it is on the App Store: replace both "soon" lines with a link to its page there. -->
-      <p class="soon"><span class="en">Coming soon to the App Store</span><span class="zh" lang="zh-Hans">App Store 即将上架</span></p>
+      <!-- Once it is on the App Store: replace the "soon" lines (here and at the end of the page) with a link to its page there. -->
+      <p class="soon"><span class="en">On the App Store 4 January 2027</span><span class="zh" lang="zh-Hans">2027 年 1 月 4 日在 App Store 上架</span></p>
       <p class="for"><span class="en">Free, for iPhone, iPad, Mac and Apple Watch.</span><span class="zh" lang="zh-Hans">免费。iPhone、iPad、Mac 和 Apple Watch 都能用。</span></p>
     </div>
     <div class="phone"><img class="en" src="media/iphone-month-en.webp" alt="The Check-ins page for November: a calendar of filled squares for each goal, and a rate for each habit" width="640" height="1391"><img class="zh" src="media/iphone-month-zh.webp" alt="十一月的打卡页：每个目标一张填了色的月历，每个习惯有完成率" width="640" height="1391"></div>
@@ -145,6 +171,38 @@
       <p><span class="en">Thirty days. One missed. Nothing reset.</span><span class="zh" lang="zh-Hans">三十天，漏了一天，什么都没清零。</span></p>
     </div>
   </div>
+
+  <!-- For the new year. Take this section out in February, or change the year. -->
+  <section id="newyear">
+    <div class="wrap row">
+      <div class="text">
+        <h2><span class="en">One goal for 2027.<br>One small thing a day.</span><span class="zh" lang="zh-Hans">2027，定一个目标，<br>每天做一件小事。</span></h2>
+        <p><span class="en">Pick one thing you want from the new year. Give it a habit small enough for a tired day, and a first step you can take now.</span><span class="zh" lang="zh-Hans">选一件新年里最想做到的事，配一个再累也做得到的小习惯，再写下今天就能做的第一步。</span></p>
+        <div class="chips" role="group" aria-label="Examples / 例子"><button type="button" data-plan="read" aria-pressed="true"><span class="en">Read more</span><span class="zh" lang="zh-Hans">多读书</span></button><button type="button" data-plan="move" aria-pressed="false"><span class="en">Get moving</span><span class="zh" lang="zh-Hans">动起来</span></button><button type="button" data-plan="speak" aria-pressed="false"><span class="en">Learn a language</span><span class="zh" lang="zh-Hans">学语言</span></button><button type="button" data-plan="save" aria-pressed="false"><span class="en">Save money</span><span class="zh" lang="zh-Hans">存钱</span></button></div>
+      </div>
+      <div class="plans" aria-live="polite"><div class="plan" data-for="read">
+          <p class="goal"><span class="en">Read 12 books</span><span class="zh" lang="zh-Hans">读完 12 本书</span></p>
+          <p class="item"><i class="round"></i><span class="en">Read 1 page</span><span class="zh" lang="zh-Hans">读 1 页</span><small><span class="en">Every day</span><span class="zh" lang="zh-Hans">每天</span></small></p>
+          <p class="item"><i></i><span class="en">Choose the first book</span><span class="zh" lang="zh-Hans">挑好第一本书</span><small><span class="en">Today</span><span class="zh" lang="zh-Hans">今天</span></small></p>
+        </div><div class="plan" data-for="move" hidden>
+          <p class="goal"><span class="en">Run a 10K</span><span class="zh" lang="zh-Hans">跑完 10 公里</span></p>
+          <p class="item"><i class="round"></i><span class="en">Put on running shoes</span><span class="zh" lang="zh-Hans">换上跑鞋</span><small><span class="en">3 times a week</span><span class="zh" lang="zh-Hans">每周 3 次</span></small></p>
+          <p class="item"><i></i><span class="en">Pick a route near home</span><span class="zh" lang="zh-Hans">在家附近选一条路线</span><small><span class="en">Today</span><span class="zh" lang="zh-Hans">今天</span></small></p>
+        </div><div class="plan" data-for="speak" hidden>
+          <p class="goal"><span class="en">Chat in Spanish</span><span class="zh" lang="zh-Hans">能用西班牙语聊天</span></p>
+          <p class="item"><i class="round"></i><span class="en">Learn 3 words</span><span class="zh" lang="zh-Hans">记 3 个单词</span><small><span class="en">Weekdays</span><span class="zh" lang="zh-Hans">工作日</span></small></p>
+          <p class="item"><i></i><span class="en">Book the first lesson</span><span class="zh" lang="zh-Hans">约好第一节课</span><small><span class="en">Today</span><span class="zh" lang="zh-Hans">今天</span></small></p>
+        </div><div class="plan" data-for="save" hidden>
+          <p class="goal"><span class="en">Save for a big trip</span><span class="zh" lang="zh-Hans">攒够一次远行</span></p>
+          <p class="item"><i class="round"></i><span class="en">Write down what I spent</span><span class="zh" lang="zh-Hans">记一笔今天的花费</span><small><span class="en">Every day</span><span class="zh" lang="zh-Hans">每天</span></small></p>
+          <p class="item"><i></i><span class="en">Open a savings account</span><span class="zh" lang="zh-Hans">开一个存钱的账户</span><small><span class="en">Today</span><span class="zh" lang="zh-Hans">今天</span></small></p>
+        </div></div>
+    </div>
+    <div class="wrap">
+      <div class="year" id="year" aria-hidden="true"></div>
+      <p class="under"><span class="en">What a year can look like. The empty days take nothing away from the others.</span><span class="zh" lang="zh-Hans">一年大概的样子。空着的那几天，不会抹掉做过的日子。</span></p>
+    </div>
+  </section>
 
   <section id="features">
     <div class="wrap row">
@@ -222,6 +280,15 @@
       <div><details><summary><span class="en">What does it cost?</span><span class="zh" lang="zh-Hans">要钱吗？</span></summary><p class="en">Nothing. No ads and no in-app purchases either.</p><p class="zh" lang="zh-Hans">不要钱，也没有广告和内购。</p></details><details><summary><span class="en">Do I need an account?</span><span class="zh" lang="zh-Hans">要注册账号吗？</span></summary><p class="en">No. Your devices stay in step through your own iCloud. Without iCloud, each device works on its own.</p><p class="zh" lang="zh-Hans">不用。几台设备通过您自己的 iCloud 保持一致。不开 iCloud 也能用，只是各台设备各记各的。</p></details><details><summary><span class="en">What happens when I miss a day?</span><span class="zh" lang="zh-Hans">漏了一天会怎样？</span></summary><p class="en">Nothing resets. Your days are added up, not chained together. If you miss the same habit twice in a row, the app suggests a smaller version of it.</p><p class="zh" lang="zh-Hans">什么都不会清零。日进记的是一共做了多少天，不是连续多少天。同一个习惯连着漏两次，它会建议您改小一点。</p></details><details><summary><span class="en">Which devices does it run on?</span><span class="zh" lang="zh-Hans">哪些设备能用？</span></summary><p class="en">iPhone and iPad with iOS 17 or later, Mac with macOS 14 or later, and Apple Watch with watchOS 10 or later, together with an iPhone.</p><p class="zh" lang="zh-Hans">iPhone 和 iPad 要 iOS 17 或更新，Mac 要 macOS 14 或更新，Apple Watch 要 watchOS 10 或更新，并且要和 iPhone 一起用。</p></details><details><summary><span class="en">Which languages?</span><span class="zh" lang="zh-Hans">有哪些语言？</span></summary><p class="en">English and Simplified Chinese.</p><p class="zh" lang="zh-Hans">简体中文和英文。</p></details></div>
     </div>
   </section>
+
+  <section class="last">
+    <div class="wrap">
+      <img src="media/icon.png" alt="" width="96" height="96" loading="lazy">
+      <h2><span class="en">Start with an inch.</span><span class="zh" lang="zh-Hans">先进一寸。</span></h2>
+      <p class="soon"><span class="en">On the App Store 4 January 2027</span><span class="zh" lang="zh-Hans">2027 年 1 月 4 日在 App Store 上架</span></p>
+      <p class="for"><span class="en">Free, for iPhone, iPad, Mac and Apple Watch.</span><span class="zh" lang="zh-Hans">免费。iPhone、iPad、Mac 和 Apple Watch 都能用。</span></p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -241,6 +308,40 @@
     root.lang=l==="zh"?"zh-Hans":"en";title();
     try{localStorage.setItem("dailyinch-lang",l)}catch(e){}
   };
+  // 2027 in two halves. Days without the habit, and a few missed ones, stay empty. The same each time.
+  var year=document.getElementById("year"),plan="read";
+  function due(day,n){
+    var miss=(n*7919+13)%101;
+    if(plan==="move")return day%2===1&&miss>9;
+    if(plan==="speak")return day>0&&day<6&&miss>12;
+    return miss>(plan==="save"?18:10);
+  }
+  function draw(){
+    var zh=/^zh/.test(root.lang),names="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "),out="",n=0;
+    [0,6].forEach(function(from){
+      var first=new Date(2027,from,1).getDay(),body="",i=first,last=0;
+      for(var m=from;m<from+6;m++){
+        body+='<text x="'+Math.ceil(i/7)*14+'" y="9">'+(zh?m+1+"月":names[m])+"</text>";
+        for(var d=1;d<=new Date(2027,m+1,0).getDate();d++,i++,n++){
+          last=Math.floor(i/7);
+          var on=n>=3&&due(i%7,n);
+          body+='<rect x="'+last*14+'" y="'+(16+i%7*14)+'" width="11" height="11" rx="2.5"'+(on?' class="on" style="--d:'+n+'"':"")+"/>";
+        }
+      }
+      out+='<svg viewBox="0 0 378 '+(16+97)+'">'+body+"</svg>";
+    });
+    year.innerHTML=out;
+  }
+  draw();
+  document.getElementById("lang").addEventListener("click",draw);
+  document.querySelectorAll("[data-plan]").forEach(function(b){
+    b.onclick=function(){
+      plan=b.dataset.plan;
+      document.querySelectorAll("[data-plan]").forEach(function(o){o.setAttribute("aria-pressed",o===b)});
+      document.querySelectorAll("[data-for]").forEach(function(o){o.hidden=o.dataset.for!==plan});
+      draw();
+    };
+  });
   document.querySelectorAll("[data-set]").forEach(function(b){
     b.onclick=function(){
       root.dataset.theme=b.dataset.set;
