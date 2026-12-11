@@ -8,7 +8,7 @@
 <meta name="description" content="A sticky-note focus app for iPhone, iPad, Mac and Apple Watch. Pick today's frog, tap play, and a little frog keeps you company while you do it.">
 <meta property="og:title" content="Sticky Frog">
 <meta property="og:description" content="Start the hard thing first. A free sticky-note focus app for iPhone, iPad, Mac and Apple Watch.">
-<meta property="og:image" content="https://foxnz.github.io/stickyfrog/media/iphone-today.webp">
+<meta property="og:image" content="https://foxnz.github.io/stickyfrog/media/en/today.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Gaegu:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -20,7 +20,7 @@
   img,video{display:block;max-width:100%}
   .wrap{width:min(1080px,100% - 32px);margin:0 auto}
   .hand{font-family:Gaegu,cursive;font-weight:700}
-  h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
+  h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
   h2{font-size:clamp(32px,5vw,48px)}
   p{margin:0}
 
@@ -54,7 +54,7 @@
 
   section{padding:72px 0}
   .center{text-align:center}
-  .kicker{font-size:22px;margin-top:10px;color:var(--muted)}
+  .kicker{text-wrap:balance;font-size:22px;margin-top:10px;color:var(--muted)}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;text-align:left}
   .steps .note{font-size:17px}
   .steps .note:nth-child(1){background:var(--yellow);transform:rotate(-1.5deg)}
@@ -114,9 +114,9 @@
   <nav>
     <a class="brand" href="#"><span aria-hidden="true">🐸</span>Sticky Frog</a>
     <ul>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#how" data-zh="怎么用">How it works</a></li>
+      <li><a href="#features" data-zh="功能">Features</a></li>
+      <li><a href="#faq" data-zh="常见问题">FAQ</a></li>
     </ul>
   </nav>
 </header>
@@ -125,54 +125,54 @@
   <!-- Hero: one sentence of promise, the main screen, one action -->
   <div class="wrap hero">
     <div>
-      <span class="tag">Free</span>
-      <h1>Start the hard thing first.</h1>
-      <p class="lead">A sticky-note focus app built on <b>Eat That Frog!</b> Pick the one task you've been putting off, tap ▶, and a little frog keeps you company while you do it.</p>
+      <span class="tag" data-zh="免费">Free</span>
+      <h1 data-zh="先做最难的事。">Start the hard thing first.</h1>
+      <p class="lead" data-zh="一个便利贴专注 app，道理来自&lt;b&gt;《吃掉那只青蛙》&lt;/b&gt;：挑出你一直在拖的那件事，点 ▶，一只小青蛙陪你做完。">A sticky-note focus app built on <b>Eat That Frog!</b> Pick the one task you've been putting off, tap ▶, and a little frog keeps you company while you do it.</p>
       <div class="cta">
-        <a class="btn" href="https://apps.apple.com/app/id6840811392">Get it on the App Store</a>
-        <a class="btn light" href="#how">See how it works</a>
+        <a class="btn" href="https://apps.apple.com/app/id6840811392" data-zh="到 App Store 下载">Get it on the App Store</a>
+        <a class="btn light" href="#how" data-zh="看看怎么用">See how it works</a>
       </div>
-      <p class="avail">For iPhone, iPad, Mac and Apple Watch. In English and Chinese. No ads.</p>
+      <p class="avail" data-zh="支持 iPhone、iPad、Mac 和 Apple Watch。中文和英文。没有广告。">For iPhone, iPad, Mac and Apple Watch. In English and Chinese. No ads.</p>
     </div>
     <div class="hero-art">
-      <div class="phone"><img src="media/iphone-today.webp" alt="Today in Sticky Frog: three sticky notes, Finish portfolio page 3, Reply to Prof. Lee and Read 20 pages, each with a play button, and the Inbox below" width="600" height="1298"></div>
-      <div class="note stick hand" aria-hidden="true">Eat the frog first. 🐸</div>
+      <div class="phone"><img src="media/en/today.webp" alt="Today in Sticky Frog: the week, a Day and Upcoming switch, and three sticky notes, each with a play button" data-zh-alt="Sticky Frog 的今天页：一周日期、当天和接下来的开关，和三张带开始按钮的便利贴" width="600" height="1304"></div>
+      <div class="note stick hand" aria-hidden="true" data-zh="先吃掉青蛙。🐸">Eat the frog first. 🐸</div>
     </div>
   </div>
 
   <!-- How it works: three short steps in text; the screens follow -->
   <section id="how">
     <div class="wrap center">
-      <h2>Three taps to start.</h2>
-      <p class="kicker hand">Starting is the hard part, so that's what it makes easy.</p>
+      <h2 data-zh="点三下就开始。">Three taps to start.</h2>
+      <p class="kicker hand" data-zh="最难的是开始，所以它让开始变得容易。">Starting is the hard part, so that's what it makes easy.</p>
       <div class="steps">
-        <div class="note"><b>1. Pick today's frog</b>The one task that matters most, and the one you most want to avoid.</div>
-        <div class="note"><b>2. Tap ▶</b>Focus for 5, 15, 25, 45 or 60 minutes. One note on screen, nothing else.</div>
-        <div class="note"><b>3. Eat it</b>The frog sits with you, a kind word every few minutes, and a stamp when it's done.</div>
+        <div class="note" data-zh="&lt;b&gt;1. 挑出今天的青蛙&lt;/b&gt;最重要、也最想拖的那一件事。"><b>1. Pick today's frog</b>The one task that matters most, and the one you most want to avoid.</div>
+        <div class="note" data-zh="&lt;b&gt;2. 点 ▶&lt;/b&gt;专注 5、15、25、45 或 60 分钟。屏幕上只有这一张便利贴。"><b>2. Tap ▶</b>Focus for 5, 15, 25, 45 or 60 minutes. One note on screen, nothing else.</div>
+        <div class="note" data-zh="&lt;b&gt;3. 吃掉它&lt;/b&gt;青蛙坐在旁边陪你，做完盖个章。"><b>3. Eat it</b>The frog sits with you, and a stamp when it's done.</div>
       </div>
     </div>
   </section>
 
-  <!-- Focus: one note, the timer and a kind word -->
+  <!-- Focus: one note, the timer and the frog -->
   <section class="band" id="features">
     <div class="wrap feature">
       <div class="text">
-        <span class="tag">Focus</span>
-        <h2>You're not doing it alone.</h2>
-        <p>Long work feels lonely, and that's when people quit. While the timer runs, your own words and your friends' words show up one at a time, and the frog reads, writes or drinks tea beside you.</p>
+        <span class="tag" data-zh="专注">Focus</span>
+        <h2 data-zh="你不是一个人在做。">You're not doing it alone.</h2>
+        <p data-zh="长时间做一件事很孤单，人往往就在这时放弃。计时的时候，你写给自己的话、朋友送你的话会一句一句出现，青蛙在旁边看书、写字、喝茶。">Long work feels lonely, and that's when people quit. While the timer runs, your own words and your friends' words show up one at a time, and the frog reads, writes or drinks tea beside you.</p>
         <ul>
-          <li>Pause, end early, or take a 5-minute break</li>
-          <li>The timer on your lock screen as a Live Activity</li>
-          <li>"Time's up. We did it!" and a stamp on the note</li>
+          <li data-zh="可以暂停、提前结束，或休息 5 分钟">Pause, end early, or take a 5-minute break</li>
+          <li data-zh="锁屏上的实时活动显示剩余时间">The timer on your lock screen as a Live Activity</li>
+          <li data-zh="「时间到，我们做到了！」点完成，盖个章">"Time's up. We did it!" Tap Done and the note gets its stamp</li>
         </ul>
       </div>
       <div>
         <div class="shots">
           <div class="phone">
-            <img src="media/iphone-focus.webp" alt="Focusing on Finish portfolio page 3: the timer at 24:57, Pause and End, and the frog reading beside a word, You've done hard things before." width="600" height="1298" loading="lazy">
+            <img src="media/en/focus.webp" alt="Focusing on one note: the timer, Pause and End, and the frog" data-zh-alt="专注一张便利贴：计时、暂停和结束，青蛙在旁边" width="600" height="1304" loading="lazy">
           </div>
         </div>
-        <p class="caption">One note, the timer, and a kind word</p>
+        <p class="caption" data-zh="一张便利贴、一个计时、一只青蛙">One note, the timer, and the frog</p>
       </div>
     </div>
   </section>
@@ -181,18 +181,18 @@
   <section>
     <div class="wrap feature flip">
       <div class="text">
-        <span class="tag">Plan</span>
-        <h2>Plan tomorrow by dragging notes.</h2>
-        <p>Hold a note and move it to Today, Tomorrow or the Inbox. The others slide aside, and a dashed outline shows where it will land.</p>
+        <span class="tag" data-zh="计划">Plan</span>
+        <h2 data-zh="拖一拖，排好每一天。">Plan your days by dragging notes.</h2>
+        <p data-zh="按住便利贴，拖到今天、收件箱或任何一天。其他便利贴会让开，虚线框告诉你它会落在哪里。">Hold a note and move it to Today, the Inbox or any day of the week. The others slide aside, and a dashed outline shows where it will land.</p>
         <ul>
-          <li>Inbox, Today and Tomorrow. No dates to manage</li>
-          <li>Unfinished notes wait under From previous days, never lost</li>
-          <li>Every-day notes come back each morning</li>
+          <li data-zh="「接下来」只列出有便利贴的日子">Upcoming lists only the days that have notes</li>
+          <li data-zh="没做完的会留在「之前没做完的」，不会丢">Unfinished notes wait under From previous days, never lost</li>
+          <li data-zh="没想好哪天做，就先放在收件箱">Not sure when? Leave it in the Inbox</li>
         </ul>
       </div>
       <div class="shots">
-        <div class="phone sm"><img src="media/iphone-tomorrow.webp" alt="The Tomorrow page: Book the dentist planned for tomorrow, and the Inbox below to drag notes from" width="600" height="1298" loading="lazy"></div>
-        <div class="phone sm"><img src="media/previous-days.webp" alt="Today with From previous days below: notes left from 27 and 28 November, with Add to Today and Add to Inbox" width="600" height="1298" loading="lazy"></div>
+        <div class="phone sm"><img src="media/en/upcoming.webp" alt="Upcoming: the days ahead that have notes, one after another" data-zh-alt="接下来：有便利贴的日子，一天接一天" width="600" height="1304" loading="lazy"></div>
+        <div class="phone sm"><img src="media/en/previous-days.webp" alt="Today with From previous days below: unfinished notes, with Add to Today and Add to Inbox" data-zh-alt="今天页下面是之前没做完的便利贴，可以加到今天或收件箱" width="600" height="1304" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -200,13 +200,13 @@
   <section style="padding-top:24px">
     <div class="wrap feature">
       <div class="text">
-        <span class="tag">Words</span>
-        <h2>Words for hard moments, from friends.</h2>
-        <p>Keep short lines that help you keep going: your own, built-in ones, and ones friends send you. Send a note or a word as a picture with a QR code, or as a link. It opens straight in their app, signed with your name.</p>
+        <span class="tag" data-zh="收藏">Keep</span>
+        <h2 data-zh="不用做，只想留着。">Not to do, just to keep.</h2>
+        <p data-zh="灵感、书单、朋友送的话，自己分组，点一下组名就折起来；哪天想做了，拖回今天就是任务。每张便利贴都能送给朋友：一张带二维码的图，或一个链接，对方点一下就能在 app 里打开，上面写着你的名字。">Ideas, books, kind words from friends. Put them in groups and fold the ones you don't need now. When one is worth doing, drag it back to Today. Send any note to a friend as a picture with a QR code, or as a link. One tap opens it in their app, signed with your name.</p>
       </div>
       <div class="shots">
-        <div class="phone sm"><img src="media/iphone-words.webp" alt="The Words page: groups Mine, From friends and Built-in, each shown while focusing, with signed sticky notes" width="600" height="1298" loading="lazy"></div>
-        <div class="phone sm"><img src="media/gift.webp" alt="A gift from a friend, Proud of you. Go eat that frog!, with Add to Today, Add to Inbox and Add to Words" width="600" height="1298" loading="lazy"></div>
+        <div class="phone sm"><img src="media/en/keep.webp" alt="The Keep page: groups with sticky notes, some folded to their names" data-zh-alt="收藏页：一组一组的便利贴，有的折起来了" width="600" height="1304" loading="lazy"></div>
+        <div class="phone sm"><img src="media/en/gift.webp" alt="A gift from a friend, with Add to Today, Add to Inbox and Add to Keep" data-zh-alt="朋友送来的礼物，可以加到今天、收件箱或收藏" width="600" height="1304" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -214,24 +214,24 @@
   <section style="padding-top:24px">
     <div class="wrap feature flip">
       <div class="text">
-        <span class="tag">Progress</span>
-        <h2>Count frogs, not hours.</h2>
-        <p>Finish any note and the day's frog is eaten. The frog page counts those days this week, this month and ever, how long you focused, and your streak. Missed a day? Small steps still count.</p>
+        <span class="tag" data-zh="进步">Progress</span>
+        <h2 data-zh="数青蛙，不数小时。">Count frogs, not hours.</h2>
+        <p data-zh="做完任何一张便利贴，当天的青蛙就吃掉了。青蛙页记下这周、这个月和一共有多少天，还有专注了多久。漏了一天也没关系，小小的一步也算数。">Finish any note and the day's frog is eaten. The frog page counts those days this week, this month and ever, and how long you focused. Missed a day? Small steps still count.</p>
       </div>
-      <div class="shots"><div class="phone"><img src="media/iphone-frogs.webp" alt="The frog page: 1 day with a frog this week, Friday's frog filled in, and the 5 notes done, stamped Frog eaten or Done" width="600" height="1298" loading="lazy"></div></div>
+      <div class="shots"><div class="phone"><img src="media/en/frogs.webp" alt="The frog page: the days with a frog this week, and the notes done, stamped Done" data-zh-alt="青蛙页：这周吃掉青蛙的日子，和盖了章的便利贴" width="600" height="1304" loading="lazy"></div></div>
     </div>
   </section>
 
   <!-- The same screen in four looks: easiest to compare side by side -->
   <section class="center">
     <div class="wrap">
-      <h2>Make it yours.</h2>
-      <p class="kicker hand">Four looks, handwriting fonts, and text that grows with your settings.</p>
+      <h2 data-zh="换成你喜欢的样子。">Make it yours.</h2>
+      <p class="kicker hand" data-zh="四种外观、手写字体，文字大小跟着系统走。">Four looks, handwriting fonts, and text that grows with your settings.</p>
       <div class="themes">
-        <figure><div class="phone sm"><img src="media/look-pop.webp" alt="Today in the Pop look: bright notes on white" width="600" height="1298" loading="lazy"></div><figcaption>Pop</figcaption></figure>
-        <figure><div class="phone sm"><img src="media/look-desk.webp" alt="Today in the Desk look: softer notes on a warm background" width="600" height="1298" loading="lazy"></div><figcaption>Desk</figcaption></figure>
-        <figure><div class="phone sm"><img src="media/look-quiet.webp" alt="Today in the Quiet look: pale notes" width="600" height="1298" loading="lazy"></div><figcaption>Quiet</figcaption></figure>
-        <figure><div class="phone sm"><img src="media/look-lamp.webp" alt="Today in the Lamp look: notes on a dark background" width="600" height="1298" loading="lazy"></div><figcaption>Lamp</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/en/look-pop.webp" alt="Today in the Pop look: bright notes on white" data-zh-alt="Pop 外观：白底亮色" width="600" height="1304" loading="lazy"></div><figcaption>Pop</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/en/look-desk.webp" alt="Today in the Desk look: softer notes on a warm background" data-zh-alt="Desk 外观：暖色背景" width="600" height="1304" loading="lazy"></div><figcaption>Desk</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/en/look-quiet.webp" alt="Today in the Quiet look: pale notes" data-zh-alt="Quiet 外观：浅色" width="600" height="1304" loading="lazy"></div><figcaption>Quiet</figcaption></figure>
+        <figure><div class="phone sm"><img src="media/en/look-lamp.webp" alt="Today in the Lamp look: notes on a dark background" data-zh-alt="Lamp 外观：深色背景" width="600" height="1304" loading="lazy"></div><figcaption>Lamp</figcaption></figure>
       </div>
     </div>
   </section>
@@ -239,55 +239,64 @@
   <section>
     <div class="wrap feature">
       <div class="text">
-        <span class="tag">Everywhere</span>
-        <h2>iPhone, iPad, Mac and Apple Watch, in sync.</h2>
-        <p>Your notes follow you through iCloud. No account, nothing to set up.</p>
+        <span class="tag" data-zh="每个设备">Everywhere</span>
+        <h2 data-zh="iPhone、iPad、Mac 和 Apple Watch，保持同步。">iPhone, iPad, Mac and Apple Watch, in sync.</h2>
+        <p data-zh="便利贴通过 iCloud 跟着你走。不用账号，不用设置。">Your notes follow you through iCloud. No account, nothing to set up.</p>
         <div class="chips">
-          <div class="chip"><b>iCloud sync</b>Notes from every device are kept</div>
-          <div class="chip"><b>Widgets</b>Today's note on your Home Screen and Lock Screen</div>
-          <div class="chip"><b>Live Activity</b>The time left on your Lock Screen</div>
-          <div class="chip"><b>Nudges</b>Your frog in the morning, a nudge to plan tomorrow at night</div>
+          <div class="chip" data-zh="&lt;b&gt;iCloud 同步&lt;/b&gt;每个设备上写的都会保留"><b>iCloud sync</b>Notes from every device are kept</div>
+          <div class="chip" data-zh="&lt;b&gt;小组件&lt;/b&gt;主屏幕和锁屏上显示今天的便利贴"><b>Widgets</b>Today's note on your Home Screen and Lock Screen</div>
+          <div class="chip" data-zh="&lt;b&gt;实时活动&lt;/b&gt;锁屏上显示剩余时间"><b>Live Activity</b>The time left on your Lock Screen</div>
+          <div class="chip" data-zh="&lt;b&gt;提醒&lt;/b&gt;早上提醒你的青蛙，晚上提醒你安排明天"><b>Nudges</b>Your frog in the morning, a nudge to plan tomorrow at night</div>
         </div>
       </div>
-      <div class="shots"><div class="tablet"><img src="media/ipad-words.webp" alt="Sticky Frog on iPad: a sidebar with Inbox, Today, Tomorrow and Words, and the Words page full of signed sticky notes" loading="lazy"></div></div>
+      <div class="shots"><div class="tablet"><img src="media/en/ipad.webp" alt="Sticky Frog on iPad: a sidebar with Inbox, Today and Keep, and a page full of sticky notes" data-zh-alt="iPad 上的 Sticky Frog：侧边栏和一整页便利贴" loading="lazy"></div></div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="note privacy">
-        <h2>Private by design.</h2>
+        <h2 data-zh="只属于你。">Private by design.</h2>
         <ul>
-          <li>No account and no sign-in.</li>
-          <li>No ads, no analytics, no tracking.</li>
-          <li>Your notes stay on your devices and in your own iCloud.</li>
-          <li>Gifts travel inside the link itself. The app and this site never receive them.</li>
+          <li data-zh="没有账号，不用登录。">No account and no sign-in.</li>
+          <li data-zh="没有广告，没有统计，没有追踪。">No ads, no analytics, no tracking.</li>
+          <li data-zh="便利贴只在你的设备和你自己的 iCloud 里。">Your notes stay on your devices and in your own iCloud.</li>
+          <li data-zh="送出的内容就在链接里，app 和本网站都收不到。">Gifts travel inside the link itself. The app and this site never receive them.</li>
         </ul>
-        <p style="margin-top:14px"><a href="privacy/">Privacy policy</a></p>
+        <p style="margin-top:14px"><a href="privacy/" data-zh="隐私政策">Privacy policy</a></p>
       </div>
 
       <div class="faq" id="faq">
-        <h2 class="center">Questions</h2>
-        <details><summary>What's a "frog"?</summary><p>From Brian Tracy's book <i>Eat That Frog!</i>: your frog is the most important task of the day, usually the one you most want to put off. Do it first and the rest of the day gets easier. In the app, the first note you finish each day eats the frog.</p></details>
-        <details><summary>Is it a Pomodoro timer?</summary><p>It has a timer, but the point is getting started and not feeling alone. You choose the minutes for each note, and you get a kind word instead of a score.</p></details>
-        <details><summary>Which devices does it run on?</summary><p>iPhone and iPad with iOS 18 or later, Mac with macOS 15 or later, and Apple Watch with watchOS 11 or later (it comes with the iPhone app).</p></details>
-        <details><summary>What does it cost?</summary><p>Nothing. Sticky Frog is free on the <a href="https://apps.apple.com/app/id6840811392">App Store</a>, with no ads and no in-app purchases.</p></details>
-        <details><summary>Do I need an account?</summary><p>No. Sync uses your own iCloud. Without iCloud, each device works on its own.</p></details>
+        <h2 class="center" data-zh="常见问题">Questions</h2>
+        <details><summary data-zh="「青蛙」是什么？">What's a "frog"?</summary><p data-zh="来自博恩·崔西的书《吃掉那只青蛙》：青蛙就是一天里最重要的事，往往也是你最想拖的那件。先做它，剩下的一天就轻松了。在 app 里，每天做完的第一张便利贴就算吃掉青蛙。">From Brian Tracy's book <i>Eat That Frog!</i>: your frog is the most important task of the day, usually the one you most want to put off. Do it first and the rest of the day gets easier. In the app, the first note you finish each day eats the frog.</p></details>
+        <details><summary data-zh="它是番茄钟吗？">Is it a Pomodoro timer?</summary><p data-zh="它有计时，但重点是帮你开始、让你不孤单。每张便利贴的时间由你定，陪你的是一只青蛙，不是分数。">It has a timer, but the point is getting started and not feeling alone. You choose the minutes for each note, and you get a frog beside you instead of a score.</p></details>
+        <details><summary data-zh="支持哪些设备？">Which devices does it run on?</summary><p data-zh="iOS 18 或更新的 iPhone 和 iPad，macOS 15 或更新的 Mac，watchOS 10 或更新的 Apple Watch（随 iPhone app 一起安装）。">iPhone and iPad with iOS 18 or later, Mac with macOS 15 or later, and Apple Watch with watchOS 10 or later (it comes with the iPhone app).</p></details>
+        <details><summary data-zh="要花钱吗？">What does it cost?</summary><p data-zh="不用。Sticky Frog 在 &lt;a href=&quot;https://apps.apple.com/app/id6840811392&quot;&gt;App Store&lt;/a&gt; 免费，没有广告，也没有内购。">Nothing. Sticky Frog is free on the <a href="https://apps.apple.com/app/id6840811392">App Store</a>, with no ads and no in-app purchases.</p></details>
+        <details><summary data-zh="需要账号吗？">Do I need an account?</summary><p data-zh="不需要。同步用的是你自己的 iCloud。不用 iCloud 时，每个设备各自独立使用。">No. Sync uses your own iCloud. Without iCloud, each device works on its own.</p></details>
       </div>
     </div>
   </section>
 
   <section style="padding-bottom:24px">
     <div class="note final">
-      <h2>Your frog is waiting.</h2>
-      <p class="hand" style="font-size:24px;margin-bottom:22px">Small steps still count.</p>
-      <a class="btn" href="https://apps.apple.com/app/id6840811392">Get it on the App Store</a>
+      <h2 data-zh="你的青蛙在等你。">Your frog is waiting.</h2>
+      <p class="hand" style="font-size:24px;margin-bottom:22px" data-zh="小小的一步也算数。">Small steps still count.</p>
+      <a class="btn" href="https://apps.apple.com/app/id6840811392" data-zh="到 App Store 下载">Get it on the App Store</a>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>Made in Auckland by <a href="https://foxnz.github.io/">Mingming Zhang</a>. Support: <a href="mailto:itsmingmingzhang@gmail.com?subject=Sticky%20Frog">itsmingmingzhang@gmail.com</a> · <a href="privacy/">Privacy</a></p>
+  <p data-zh="&lt;a href=&quot;https://foxnz.github.io/&quot;&gt;Mingming Zhang&lt;/a&gt; 在奥克兰制作。联系：&lt;a href=&quot;mailto:itsmingmingzhang@gmail.com?subject=Sticky%20Frog&quot;&gt;itsmingmingzhang@gmail.com&lt;/a&gt; · &lt;a href=&quot;privacy/&quot;&gt;隐私&lt;/a&gt;">Made in Auckland by <a href="https://foxnz.github.io/">Mingming Zhang</a>. Support: <a href="mailto:itsmingmingzhang@gmail.com?subject=Sticky%20Frog">itsmingmingzhang@gmail.com</a> · <a href="privacy/">Privacy</a></p>
 </footer>
+<script>
+  // In the reader's own language: data-zh holds the Chinese for each piece of text, media/zh the Chinese screens.
+  if (/^zh\b/i.test(navigator.language)) {
+    document.documentElement.lang = "zh-Hans";
+    document.title = "Sticky Frog：先做最难的事";
+    for (const e of document.querySelectorAll("[data-zh]")) e.innerHTML = e.dataset.zh;
+    for (const i of document.querySelectorAll("img[data-zh-alt]")) { i.alt = i.dataset.zhAlt; i.src = i.getAttribute("src").replace("media/en/", "media/zh/"); }
+  }
+</script>
 </body>
 </html>
