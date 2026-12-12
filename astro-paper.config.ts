@@ -5,7 +5,7 @@ export default defineAstroPaperConfig({
     url: "https://foxnz.github.io/",
     title: "Mingming Zhang",
     description:
-      "AI engineer and PhD researcher in Auckland, building LLM applications and real-time computer vision systems.",
+      "Software engineer and PhD researcher in Auckland, building apps, AI systems and real-time computer vision.",
     author: "Mingming Zhang",
     profile: "https://foxnz.github.io/about",
     ogImage: "default-og.jpg",

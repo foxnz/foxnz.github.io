@@ -13,6 +13,9 @@ import config from "@/config";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import jobsquirrelShot from "@/assets/projects/jobsquirrel.png";
+import stickyfrogShot from "@/assets/projects/card-stickyfrog.jpg";
+import dailyinchShot from "@/assets/projects/card-dailyinch.jpg";
+import lamplightShot from "@/assets/projects/card-lamplight.jpg";
 
 const { posts: postsConfig } = config;
 
@@ -23,7 +26,18 @@ const homePath = getRelativeLocaleUrl(locale, "");
 const aboutPath = getRelativeLocaleUrl(locale, "about");
 const blogPath = getRelativeLocaleUrl(locale, "posts");
 
+const stats = [
+  { value: "4 apps", text: "2 released, 2 on the way" },
+  { value: "3 years", text: "real-time computer vision with industry partners" },
+  { value: "3 papers", text: "peer-reviewed, plus a patent" },
+  { value: "2nd", text: "NASA Space Apps Challenge, Auckland 2025" },
+];
+
 const focus = [
+  {
+    title: "Apps, end to end",
+    text: "Desktop and Apple-platform apps taken from the first spec to release, with automated tests and CI/CD.",
+  },
   {
     title: "LLM & RAG applications",
     text: "Retrieval pipelines and LLM workflows whose answers trace back to their sources.",
@@ -66,6 +80,10 @@ const projects: {
       "A sticky-note focus app for iPhone, iPad, Mac and Apple Watch, built on Eat That Frog!: one task at a time, with your own and friends' words for company. iCloud sync across devices, a lock-screen Live Activity, a widget and reminders; friends share notes as links and QR codes, with no server. Free on the App Store.",
     tags: ["Swift", "SwiftUI", "iCloud", "iOS"],
     url: "/stickyfrog/",
+    image: {
+      src: stickyfrogShot,
+      alt: "The Sticky Frog website: Start the hard thing first, beside an iPhone showing today's sticky notes.",
+    },
   },
   {
     title: "Daily Inch",
@@ -74,6 +92,10 @@ const projects: {
       "A quiet to-do list with habits and goals, for iPhone, iPad, Mac and Apple Watch. Miss a day and nothing resets: monthly and yearly check-ins show what got done, with no streaks. iCloud sync, widgets and reminders, in English and Chinese. On the App Store from 4 January 2027.",
     tags: ["Swift", "SwiftUI", "iCloud", "watchOS"],
     url: "/dailyinch/",
+    image: {
+      src: dailyinchShot,
+      alt: "The Daily Inch website: Big goals, an inch a day, beside an iPhone showing monthly check-ins.",
+    },
   },
   {
     title: "Lamplight",
@@ -82,6 +104,10 @@ const projects: {
       "An AI companion to talk to by text or voice at the end of the day. Companions with their own ways of listening, a mood journal, an anonymous mode and crisis detection that shows helplines. A FastAPI backend on AWS, with native apps for iPhone, iPad, Apple Watch and Android.",
     tags: ["Python", "FastAPI", "LLM", "SwiftUI", "Kotlin"],
     url: "/lamplight/",
+    image: {
+      src: lamplightShot,
+      alt: "The Lamplight website: A quiet place to talk, any hour, beside a warm table lamp.",
+    },
   },
   {
     title: "Real-Time Weld Quality Inspection",
@@ -116,20 +142,55 @@ const projects: {
 
 const experience = [
   {
-    role: "Machine Learning Engineer (PhD)",
-    org: "Lab for Industry 4.0, University of Auckland",
-    date: "Nov 2023 – now",
+    role: "AI Engineer Intern",
+    org: "Agentic AI, Auckland: RAG pipelines, agent workflows and a Xero integration for Flynn, an AI digital worker for accounting practices",
+    date: "Aug – Oct 2026",
   },
   {
     role: "Teaching Assistant",
-    org: "University of Auckland",
+    org: "University of Auckland: Real-Time Software, Software Design, Manufacturing Systems",
     date: "Feb – Nov 2026",
   },
   {
-    role: "AI Engineer Intern",
-    org: "Agentic AI, Auckland",
-    date: "Aug – Oct 2026",
+    role: "Machine Learning Engineer (PhD)",
+    org: "Lab for Industry 4.0, University of Auckland: real-time weld inspection, tested on assembly lines",
+    date: "Nov 2023 – now",
   },
+  {
+    role: "Co-founder",
+    org: "Circuit Intelligence, Auckland: circuit schematics from a chat conversation",
+    date: "2024 – 2025",
+  },
+  {
+    role: "Research Assistant",
+    org: "Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences: delivery-route optimisation",
+    date: "Dec 2019 – Aug 2020",
+  },
+];
+
+const research = [
+  {
+    title: "Brain storm optimization algorithm for solving knowledge spillover problems",
+    venue: "Neural Computing and Applications, 2023",
+    url: "https://doi.org/10.1007/s00521-020-05674-0",
+  },
+  {
+    title: "Generalized pigeon-inspired optimization algorithm for balancing exploration and exploitation",
+    venue: "Scientia Sinica Technologica, 2023",
+    url: "https://doi.org/10.1360/SST-2021-0371",
+  },
+  {
+    title: "Brain storm optimization algorithms: a brief review",
+    venue: "Communications in Computer and Information Science, Springer, 2020",
+    url: "https://doi.org/10.1007/978-981-15-7670-6_24",
+  },
+];
+
+const recognition = [
+  { title: "NASA Space Apps Challenge, Auckland: 2nd place, recommended for global judging", date: "2025" },
+  { title: "Chinese invention patent: solving evolutionary game problems with brain storm optimisation", date: "Published" },
+  { title: "ACM-ICPC: Asia Regional China-Final honourable mention; Shaanxi provincial bronze medal", date: "2016" },
+  { title: "Outstanding Graduate Student and First-Class Scholarships, Shaanxi Normal University", date: "2021 – 2022" },
 ];
 ---
 
@@ -151,18 +212,20 @@ const experience = [
           class="border-border text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm"
         >
           <span class="size-2 rounded-full bg-emerald-500"></span>
-          Open to engineering roles in New Zealand
+          Open to software and AI engineering roles in New Zealand
         </span>
         <h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-6xl">
           Mingming Zhang
         </h1>
         <p class="text-accent mt-3 text-lg font-semibold sm:text-xl">
-          AI Engineer · PhD researcher · Auckland, NZ
+          Software Engineer · AI & Computer Vision · Auckland, NZ
         </p>
         <p class="text-muted-foreground mt-5 text-lg leading-relaxed">
-          I build LLM applications, agent workflows and real-time computer
-          vision systems, and I care about checking that their output is
-          actually right.
+          I take products from the first spec to release: desktop and
+          Apple-platform apps with automated tests and CI/CD, LLM and agent
+          workflows, and computer vision that runs on live production lines.
+          I'm finishing a PhD in Mechatronics Engineering at the University of
+          Auckland.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a
@@ -189,8 +252,20 @@ const experience = [
       </div>
     </section>
 
+    <!-- At a glance -->
+    <section class="border-border mb-12 grid grid-cols-2 overflow-hidden rounded-2xl border sm:grid-cols-4">
+      {
+        stats.map(st => (
+          <div class="border-border border-e border-b p-5 last:border-e-0 sm:border-b-0">
+            <p class="text-2xl font-extrabold tracking-tight sm:text-3xl">{st.value}</p>
+            <p class="text-muted-foreground mt-1 text-sm leading-snug">{st.text}</p>
+          </div>
+        ))
+      }
+    </section>
+
     <!-- Focus areas -->
-    <section class="grid gap-4 pb-16 sm:grid-cols-3">
+    <section class="grid gap-4 pb-16 sm:grid-cols-2 lg:grid-cols-4">
       {
         focus.map(f => (
           <div class="border-border bg-muted/50 rounded-xl border p-5">
@@ -207,15 +282,16 @@ const experience = [
     <section id="projects" class="scroll-mt-8 pb-16">
       <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Projects</h2>
       <p class="text-muted-foreground mt-2">
-        Research and things I've built outside work.
+        Apps I've built and shipped, and my research. Most of the code is
+        private, so each project links to its public website.
       </p>
       <div class="mt-8 grid gap-5 sm:grid-cols-2">
         {
           projects.map(p => (
             <article
               class:list={[
-                "border-border bg-background group flex flex-col rounded-2xl border p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md",
-                p.image && "sm:col-span-2 sm:flex-row sm:items-center sm:gap-8",
+                "border-border bg-background group flex flex-col rounded-2xl border shadow-sm transition hover:-translate-y-0.5 hover:shadow-md",
+                p.image ? "overflow-hidden" : "p-6",
               ]}
             >
               {p.image && (
@@ -224,10 +300,10 @@ const experience = [
                   alt={p.image.alt}
                   widths={[480, 800, 1200]}
                   sizes="(min-width: 640px) 560px, 100vw"
-                  class="border-border mb-5 w-full rounded-lg border sm:mb-0 sm:w-[55%] sm:shrink-0"
+                  class="border-border aspect-[2/1] w-full border-b object-cover object-left-top"
                 />
               )}
-              <div class="flex grow flex-col">
+              <div class:list={["flex grow flex-col", p.image && "p-6"]}>
                 <p class="text-accent text-xs font-semibold tracking-wider uppercase">
                   {p.label}
                 </p>
@@ -286,6 +362,40 @@ const experience = [
           ))
         }
       </ol>
+    </section>
+
+    <!-- Research & recognition -->
+    <section class="grid gap-10 pb-16 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Publications</h2>
+        <p class="text-muted-foreground mt-2 text-sm">
+          From my Master's research on intelligent optimisation.{" "}
+          <a href="https://scholar.google.com/citations?user=Jl15kNsAAAAJ" target="_blank" rel="noopener" class="text-accent font-semibold">Google Scholar →</a>
+        </p>
+        <ul class="mt-6 grid gap-4">
+          {
+            research.map(r => (
+              <li>
+                <a href={r.url} target="_blank" rel="noopener" class="hover:text-accent font-semibold leading-snug">{r.title}</a>
+                <p class="text-muted-foreground text-sm">{r.venue}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Recognition</h2>
+        <ul class="mt-8 grid gap-4">
+          {
+            recognition.map(r => (
+              <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <p class="font-semibold leading-snug">{r.title}</p>
+                <p class="text-muted-foreground shrink-0 text-sm">{r.date}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </section>
 
     <!-- Writing -->
