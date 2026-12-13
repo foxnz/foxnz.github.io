@@ -26,29 +26,22 @@ const homePath = getRelativeLocaleUrl(locale, "");
 const aboutPath = getRelativeLocaleUrl(locale, "about");
 const blogPath = getRelativeLocaleUrl(locale, "posts");
 
-const stats = [
-  { value: "4 apps", text: "2 released, 2 on the way" },
-  { value: "3 years", text: "real-time computer vision with industry partners" },
-  { value: "3 papers", text: "peer-reviewed, plus a patent" },
-  { value: "2nd", text: "NASA Space Apps Challenge, Auckland 2025" },
-];
-
 const focus = [
   {
     title: "Apps, end to end",
     text: "Desktop and Apple-platform apps taken from the first spec to release, with automated tests and CI/CD.",
   },
   {
-    title: "LLM & RAG applications",
-    text: "Retrieval pipelines and LLM workflows whose answers trace back to their sources.",
+    title: "Integrations & data",
+    text: "Pulling data from business tools through their APIs into one clear view people can act on.",
   },
   {
     title: "Agent workflows",
-    text: "Agents that gather, consolidate and check information, evaluated on real data.",
+    text: "LLM agents that automate real workflows, and RAG chatbots evaluated and refined on their answers.",
   },
   {
     title: "Computer vision in industry",
-    text: "Real-time vision and sensor fusion running on live production lines.",
+    text: "Real-time vision and sensor fusion, built with industry partners.",
   },
 ];
 
@@ -113,7 +106,7 @@ const projects: {
     title: "Real-Time Weld Quality Inspection",
     label: "PhD research",
     summary:
-      "Classifies weld quality from live video in real time, fused with sensor readings to catch faults cameras miss. I built the dataset from production runs and the synchronised video and sensor acquisition layer, and tested it on active assembly lines.",
+      "Classifies weld quality from live video in real time, fused with sensor readings to catch faults cameras miss. I built the dataset from production runs and the synchronised video and sensor acquisition layer.",
     tags: ["Python", "PyTorch", "OpenCV", "Sensor fusion"],
   },
   {
@@ -143,7 +136,7 @@ const projects: {
 const experience = [
   {
     role: "AI Engineer Intern",
-    org: "Agentic AI, Auckland: RAG pipelines, agent workflows and a Xero integration for Flynn, an AI digital worker for accounting practices",
+    org: "Agentic AI, Auckland: customer data integrations and an LLM documentation agent for Flynn, an AI digital worker for accounting practices",
     date: "Aug – Oct 2026",
   },
   {
@@ -153,7 +146,7 @@ const experience = [
   },
   {
     role: "Machine Learning Engineer (PhD)",
-    org: "Lab for Industry 4.0, University of Auckland: real-time weld inspection, tested on assembly lines",
+    org: "Lab for Industry 4.0, University of Auckland: real-time weld inspection with industry partners",
     date: "Nov 2023 – now",
   },
   {
@@ -168,29 +161,10 @@ const experience = [
   },
 ];
 
-const research = [
-  {
-    title: "Brain storm optimization algorithm for solving knowledge spillover problems",
-    venue: "Neural Computing and Applications, 2023",
-    url: "https://doi.org/10.1007/s00521-020-05674-0",
-  },
-  {
-    title: "Generalized pigeon-inspired optimization algorithm for balancing exploration and exploitation",
-    venue: "Scientia Sinica Technologica, 2023",
-    url: "https://doi.org/10.1360/SST-2021-0371",
-  },
-  {
-    title: "Brain storm optimization algorithms: a brief review",
-    venue: "Communications in Computer and Information Science, Springer, 2020",
-    url: "https://doi.org/10.1007/978-981-15-7670-6_24",
-  },
-];
-
 const recognition = [
   { title: "NASA Space Apps Challenge, Auckland: 2nd place, recommended for global judging", date: "2025" },
-  { title: "Chinese invention patent: solving evolutionary game problems with brain storm optimisation", date: "Published" },
+  { title: "Terrible Ideas Hackathon, University of Auckland: \"Computer Says Yes\" award", date: "2024" },
   { title: "ACM-ICPC: Asia Regional China-Final honourable mention; Shaanxi provincial bronze medal", date: "2016" },
-  { title: "Outstanding Graduate Student and First-Class Scholarships, Shaanxi Normal University", date: "2021 – 2022" },
 ];
 ---
 
@@ -223,7 +197,7 @@ const recognition = [
         <p class="text-muted-foreground mt-5 text-lg leading-relaxed">
           I take products from the first spec to release: desktop and
           Apple-platform apps with automated tests and CI/CD, LLM and agent
-          workflows, and computer vision that runs on live production lines.
+          workflows, and real-time computer vision built with industry partners.
           I'm finishing a PhD in Mechatronics Engineering at the University of
           Auckland.
         </p>
@@ -252,18 +226,6 @@ const recognition = [
       </div>
     </section>
 
-    <!-- At a glance -->
-    <section class="border-border mb-12 grid grid-cols-2 overflow-hidden rounded-2xl border sm:grid-cols-4">
-      {
-        stats.map(st => (
-          <div class="border-border border-e border-b p-5 last:border-e-0 sm:border-b-0">
-            <p class="text-2xl font-extrabold tracking-tight sm:text-3xl">{st.value}</p>
-            <p class="text-muted-foreground mt-1 text-sm leading-snug">{st.text}</p>
-          </div>
-        ))
-      }
-    </section>
-
     <!-- Focus areas -->
     <section class="grid gap-4 pb-16 sm:grid-cols-2 lg:grid-cols-4">
       {
@@ -282,7 +244,7 @@ const recognition = [
     <section id="projects" class="scroll-mt-8 pb-16">
       <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Projects</h2>
       <p class="text-muted-foreground mt-2">
-        Apps I've built and shipped, and my research. Most of the code is
+        Apps and systems I've built and shipped. Most of the code is
         private, so each project links to its public website.
       </p>
       <div class="mt-8 grid gap-5 sm:grid-cols-2">
@@ -364,27 +326,10 @@ const recognition = [
       </ol>
     </section>
 
-    <!-- Research & recognition -->
-    <section class="grid gap-10 pb-16 lg:grid-cols-2">
+    <!-- Awards -->
+    <section class="pb-16">
       <div>
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Publications</h2>
-        <p class="text-muted-foreground mt-2 text-sm">
-          From my Master's research on intelligent optimisation.{" "}
-          <a href="https://scholar.google.com/citations?user=Jl15kNsAAAAJ" target="_blank" rel="noopener" class="text-accent font-semibold">Google Scholar →</a>
-        </p>
-        <ul class="mt-6 grid gap-4">
-          {
-            research.map(r => (
-              <li>
-                <a href={r.url} target="_blank" rel="noopener" class="hover:text-accent font-semibold leading-snug">{r.title}</a>
-                <p class="text-muted-foreground text-sm">{r.venue}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Recognition</h2>
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Awards and hackathons</h2>
         <ul class="mt-8 grid gap-4">
           {
             recognition.map(r => (
