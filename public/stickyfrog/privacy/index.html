@@ -7,15 +7,17 @@
 <style>
   body{margin:0;background:#fdf6d8;color:#111;font:17px/1.5 -apple-system,system-ui,sans-serif}
   main{width:min(620px,100% - 40px);margin:48px auto}
-  h1{font-size:34px;margin:0 0 4px}
+  h1{font-size:clamp(26px,7.4vw,34px);margin:0 0 4px}
   h2{font-size:20px;margin:36px 0 8px}
   .note{background:#ffe03d;border:2.5px solid #111;box-shadow:6px 6px 0 #111;padding:16px 20px;margin:24px 0;font-weight:600}
   small{color:#555}
   hr{margin:48px 0;border:none;border-top:2px solid #111}
+  .lang{float:right;font:inherit;font-weight:700;font-size:16px;color:inherit;background:none;border:0;min-width:44px;height:44px;padding:0 8px;margin:-2px -8px 0 0;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
+  <button type="button" class="lang" id="lang" lang="zh-Hans" hidden>中文</button>
   <section lang="en">
   <h1>Sticky Frog · Privacy</h1>
   <small>Last updated 25 December 2026</small>
@@ -40,7 +42,7 @@
   <p>To delete everything version 1.2 keeps: delete the app from all your devices first, then delete Sticky Frog's data in your iCloud storage settings. In the other order, a device that still has the app puts its notes back in iCloud.</p>
 
   <h2>This website</h2>
-  <p>These pages have no cookies and no analytics, and load nothing from other companies. They are hosted on GitHub Pages; GitHub may keep its usual server logs, as for any website.</p>
+  <p>These pages have no cookies and no analytics, and load nothing from other companies. The language you pick is remembered in your browser only. They are hosted on GitHub Pages; GitHub may keep its usual server logs, as for any website.</p>
 
   <h2>Versions 1.0 and 1.1</h2>
   <p>This page is about version 1.2. Versions 1.0 and 1.1 collect nothing either. Their reminders are set on your device, and their widget and Live Activity read your notes there.</p>
@@ -82,7 +84,7 @@
   <p>想删掉 1.2 版存的全部内容：先在所有设备上删除这个 app，再到 iCloud 储存空间的设置里删除 Sticky Frog 的数据。如果反过来，还装着 app 的设备会把便利贴重新放回 iCloud。</p>
 
   <h2>本网站</h2>
-  <p>这些网页没有 cookie，没有统计，不从别的公司加载任何东西。网页放在 GitHub Pages 上；和任何网站一样，GitHub 可能保留常规的服务器日志。</p>
+  <p>这些网页没有 cookie，没有统计，不从别的公司加载任何东西。你选的语言只记在你的浏览器里。网页放在 GitHub Pages 上；和任何网站一样，GitHub 可能保留常规的服务器日志。</p>
 
   <h2>1.0 和 1.1 版</h2>
   <p>这一页说的是 1.2 版。1.0 和 1.1 版同样什么都不收集。它们的提醒在你的设备上设定，小组件和实时活动也在设备上读取便利贴。</p>
@@ -98,5 +100,33 @@
   <p>请<a href="https://foxnz.github.io/about/">联系我</a>。</p>
   </section>
 </main>
+<script>
+  // English first, for everyone (the owner's rule); Chinese by the button, remembered for both pages, or asked for by the address (#zh).
+  const asked = () => /^#(zh|en)$/.test(location.hash) ? location.hash.slice(1) : null;
+  const kept = () => { try { return localStorage.getItem("stickyfrog-lang"); } catch { return null; } };
+  const keep = l => { try { localStorage.setItem("stickyfrog-lang", l); } catch {} };
+  function show(lang) {
+    const zh = lang === "zh", b = document.getElementById("lang");
+    document.documentElement.lang = zh ? "zh-Hans" : "en";
+    document.title = zh ? "Sticky Frog · 隐私" : "Sticky Frog · Privacy";
+    document.querySelector("hr").hidden = true; // between the two, where no script chooses one
+    for (const s of document.querySelectorAll("section")) s.hidden = (s.lang === "en") === zh;
+    b.textContent = zh ? "English" : "中文"; b.lang = zh ? "en" : "zh-Hans"; b.hidden = false;
+  }
+  document.getElementById("lang").onclick = () => {
+    const to = document.documentElement.lang === "en" ? "zh" : "en";
+    keep(to);
+    show(to);
+  };
+  // Asked for by the address: remembered as if chosen here, so the next page and a reload keep it.
+  const take = () => {
+    const l = asked();
+    if (l) { keep(l); history.replaceState(null, "", location.pathname + location.search); show(l); }
+  };
+  addEventListener("hashchange", take);
+  // Back to a page the browser kept as it was: the language may have been changed since.
+  addEventListener("pageshow", e => e.persisted && kept() && show(kept()));
+  show(kept()); take();
+</script>
 </body>
 </html>

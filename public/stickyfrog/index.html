@@ -23,7 +23,7 @@
   @font-face{font-family:Gaegu;src:url(fonts/gaegu-korean.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+A960-A97F,U+AC00-D7FF,U+FF00-FFEF}
   :root{--paper:#fdf6d8;--ink:#111;--muted:#4b4b4b;--line:#e6dcb3;--yellow:#ffe03d;--pink:#ff8fb3;--blue:#69cfff;--green:#bff0cf;--bezel:#141414}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  html{overflow-anchor:none;scroll-behavior:smooth;scroll-padding-top:76px}
   body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.55 Archivo,system-ui,sans-serif;overflow-x:hidden}
   a{color:inherit}
   img{display:block;max-width:100%;height:auto}
@@ -46,7 +46,13 @@
   nav ul a{text-decoration:none;opacity:.78}
   nav ul a:hover{opacity:1}
   .nav-cta{margin-left:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:9px 16px;border-radius:999px;white-space:nowrap}
-  @media (max-width:760px){nav ul{display:none}.nav-cta{margin-left:auto}}
+  .lang{font:inherit;font-weight:800;font-size:15px;color:inherit;background:none;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 8px;cursor:pointer;opacity:.78;white-space:nowrap}
+  .lang:hover{opacity:1}
+  .lang + .nav-cta{margin-left:0}
+  @media (max-width:760px){nav ul{display:none}.lang{margin-left:auto}}
+  @media (max-width:400px){nav{gap:8px}}
+  /* No room for the name beside both buttons: the icon stands for it (still read aloud). */
+  @media (max-width:380px){nav .brand span + span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
   .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:800;font-size:17px;padding:14px 22px;border-radius:14px;text-decoration:none;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--yellow)}
   .btn.light{background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
@@ -194,6 +200,7 @@
   :lang(zh-Hans) .hero h1{max-width:9em;font-size:clamp(38px,7vw,80px);line-height:1.15}
   @media (max-width:640px){.shots .iphone{--w:min(280px,43vw)}.shots .iphone:only-child{--w:min(280px,64vw)}}
 </style>
+<noscript><style>.lang{visibility:hidden}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
@@ -207,6 +214,7 @@
       <li><a href="#devices" data-zh="设备">Devices</a></li>
       <li><a href="#faq" data-zh="常见问题">FAQ</a></li>
     </ul>
+    <button type="button" class="lang" id="lang" lang="zh-Hans">中文</button>
     <a class="nav-cta" href="#download" data-zh="免费下载">Download</a>
   </nav>
 </header>
@@ -227,8 +235,8 @@
     <p class="soon" data-zh="&lt;b&gt;1.2 版即将上架。&lt;/b&gt;这里介绍的是 1.2。App Store 现在能下载的是 1.1，一个专注计时器；以后更新，便利贴都会留着。"><b>Version 1.2 is coming soon.</b> This page is about 1.2. The App Store still has 1.1, a focus timer; your notes stay when it updates.</p>
 
     <div class="lineup">
-      <div class="mac"><img src="media/en/mac-page.webp" alt="Sticky Frog on a Mac: the notebooks in a sidebar, the notes of Ideas, and one of them open like a page" data-zh-alt="Mac 上的 Sticky Frog：侧边栏是本子，中间是「灵感」里的便利贴，右边打开了一张" width="1600" height="1058" fetchpriority="high"></div>
-      <div class="ipad"><img src="media/en/ipad-look.webp" alt="Look back on iPad: how many notes and days, and a note from before" data-zh-alt="iPad 上的回顾：写了多少张、多少天，还有今天翻到的一张" width="1400" height="973" loading="lazy"></div>
+      <div class="mac"><img src="media/en/mac-longread.webp" alt="A long text read on a Mac beside its notebook" data-zh-alt="在 Mac 上看一篇长文，旁边是它的本子" width="1600" height="1058" fetchpriority="high"></div>
+      <div class="ipad"><img src="media/en/ipad-page.webp" alt="The notebook Ideas on iPad: its notes in the middle, one of them open on the right" data-zh-alt="iPad 上的本子「灵感」：中间是便利贴，右边打开了一张" width="1400" height="973" loading="lazy"></div>
       <div class="iphone island"><img src="media/en/iphone-shelf.webp" alt="The first page on iPhone: a search field, six colours and the notebooks as covers" data-zh-alt="iPhone 的第一页：搜索框、六种颜色，和一本本有封面的本子" width="600" height="1304" loading="lazy"></div>
       <div class="watch"><img src="media/en/watch-books.webp" alt="The notebooks on Apple Watch, in their colours" data-zh-alt="Apple Watch 上的本子，各有各的颜色" width="416" height="496" loading="lazy"></div>
       <div class="note hero-note hand" aria-hidden="true" data-zh="先记下来。🐸">Write it down. 🐸</div>
@@ -238,7 +246,7 @@
       <li data-zh="&lt;b&gt;免费&lt;/b&gt;没有广告，没有内购"><b>Free</b>No ads, no in-app purchases</li>
       <li data-zh="&lt;b&gt;不收集数据&lt;/b&gt;App Store 上的隐私标签"><b>Data Not Collected</b>Its App Store privacy label</li>
       <li data-zh="&lt;b&gt;iCloud 同步&lt;/b&gt;不用账号，不用设置"><b>iCloud sync</b>No account, nothing to set up</li>
-      <li data-zh="&lt;b&gt;中文和英文&lt;/b&gt;在设置里随时切换"><b>English and <span lang="zh-Hans">中文</span></b>Switch any time in Settings</li>
+      <li data-zh="&lt;b&gt;中文和英文&lt;/b&gt;在设置里随时切换"><b>English and <span lang="zh-Hans" style="white-space:nowrap">中文</span></b>Switch any time in Settings</li>
       <li data-zh="&lt;b&gt;系统要求&lt;/b&gt;iOS 18、macOS 15、watchOS 10 或更新"><b>Runs on</b>iOS 18, macOS 15, watchOS 10 or later</li>
     </ul>
   </div>
@@ -366,10 +374,10 @@
       <h2 data-zh="随你打扮。">Dress it up.</h2>
       <p class="kicker" data-zh="纸、胶带、贴纸、手写字体，还有十种主题。">Paper, tape, stickers, handwriting fonts and ten themes.</p>
       <div class="themes looks">
-        <figure><div class="iphone island"><img src="media/en/iphone-book.webp" alt="Pop theme: sticky notes in a notebook" data-zh-alt="Pop主题：本子里的便利贴" width="600" height="1304" loading="lazy"></div><figcaption>Pop</figcaption></figure>
-        <figure><div class="iphone island"><img src="media/en/iphone-theme-desk.webp" alt="Desk theme: sticky notes in a notebook" data-zh-alt="Desk主题：本子里的便利贴" width="600" height="1304" loading="lazy"></div><figcaption>Desk</figcaption></figure>
-        <figure><div class="iphone island"><img src="media/en/iphone-theme-quiet.webp" alt="Quiet theme: sticky notes in a notebook" data-zh-alt="Quiet主题：本子里的便利贴" width="600" height="1304" loading="lazy"></div><figcaption>Quiet</figcaption></figure>
-        <figure><div class="iphone island"><img src="media/en/iphone-theme-lamp.webp" alt="Lamp theme: sticky notes in a notebook" data-zh-alt="Lamp主题：本子里的便利贴" width="600" height="1304" loading="lazy"></div><figcaption>Lamp</figcaption></figure>
+        <figure><div class="iphone island"><img src="media/en/iphone-book.webp" alt="Pop theme: sticky notes in a notebook" data-zh-alt="缤纷主题：本子里的便利贴" width="600" height="1304" loading="lazy"></div><figcaption data-zh="缤纷">Pop</figcaption></figure>
+        <figure><div class="iphone island"><img src="media/en/iphone-theme-desk.webp" alt="Desk theme: sticky notes in a notebook" data-zh-alt="书桌主题：本子里的便利贴" width="600" height="1304" loading="lazy"></div><figcaption data-zh="书桌">Desk</figcaption></figure>
+        <figure><div class="iphone island"><img src="media/en/iphone-theme-quiet.webp" alt="Quiet theme: sticky notes in a notebook" data-zh-alt="素净主题：本子里的便利贴" width="600" height="1304" loading="lazy"></div><figcaption data-zh="素净">Quiet</figcaption></figure>
+        <figure><div class="iphone island"><img src="media/en/iphone-theme-lamp.webp" alt="Lamp theme: sticky notes in a notebook" data-zh-alt="台灯主题：本子里的便利贴" width="600" height="1304" loading="lazy"></div><figcaption data-zh="台灯">Lamp</figcaption></figure>
         <figure><div class="iphone island"><img src="media/en/iphone-theme-latte.webp" alt="Latte theme: sticky notes in a notebook" data-zh-alt="拿铁主题：本子里的便利贴" width="600" height="1304" loading="lazy"></div><figcaption data-zh="拿铁">Latte</figcaption></figure>
         <figure><div class="iphone island"><img src="media/en/iphone-theme-dracula.webp" alt="Dracula theme: sticky notes in a notebook" data-zh-alt="德古拉主题：本子里的便利贴" width="600" height="1304" loading="lazy"></div><figcaption data-zh="德古拉">Dracula</figcaption></figure>
       </div>
@@ -394,7 +402,7 @@
     <span class="tag" data-zh="Mac 上">Mac</span>
     <h2 data-zh="用键盘很顺手。">At home on the keyboard.</h2>
     <p class="lede" data-zh="真正的 Mac app，有侧边栏、菜单和快捷键。">A real Mac app, with a sidebar, menus and shortcuts.</p>
-    <div class="stage"><div class="desk"><div class="mac"><img src="media/en/mac-longread.webp" alt="A long text read on a Mac beside its notebook" data-zh-alt="在 Mac 上看一篇长文，旁边是它的本子" width="1600" height="1058" loading="lazy"></div></div></div>
+    <div class="stage"><div class="desk"><div class="mac"><img src="media/en/mac-ticks.webp" alt="A shopping list read on a Mac beside its notebook, one thing ticked" data-zh-alt="在 Mac 上看买菜清单，旁边是它的本子，有一样已经勾掉" width="1600" height="1058" loading="lazy"></div></div></div>
     <div class="points">
       <div class="point" data-zh="&lt;b&gt;写一张&lt;/b&gt;&lt;kbd&gt;⌘N&lt;/kbd&gt; 写在你正看的那本里。"><b>New note</b><kbd>⌘N</kbd> writes one in the notebook you’re in.</div>
       <div class="point" data-zh="&lt;b&gt;找&lt;/b&gt;按 &lt;kbd&gt;⌘F&lt;/kbd&gt; 就能输入。在长文里会找到那一处。"><b>Find</b><kbd>⌘F</kbd> and type. In a long text it finds the place.</div>
@@ -499,14 +507,44 @@
   </div>
 </footer>
 <script>
-  // In the reader's own language: data-zh holds the Chinese for each piece of text, media/zh the Chinese screens.
-  if (/^zh\b/i.test(navigator.language)) {
-    document.documentElement.lang = "zh-Hans";
-    document.title = "Sticky Frog：每张便利贴，都有自己的本子";
-    for (const e of document.querySelectorAll("[data-zh]")) e.innerHTML = e.dataset.zh;
-    for (const e of document.querySelectorAll("[data-zh-label]")) e.setAttribute("aria-label", e.dataset.zhLabel);
-    for (const i of document.querySelectorAll("img[data-zh-alt]")) { i.alt = i.dataset.zhAlt; i.src = i.getAttribute("src").replace("media/en/", "media/zh/"); }
+  // English first, for everyone (the owner's rule); Chinese by the button, remembered for both pages, or asked for by the address (#zh).
+  const asked = () => /^#(zh|en)$/.test(location.hash) ? location.hash.slice(1) : null;
+  const kept = () => { try { return localStorage.getItem("stickyfrog-lang"); } catch { return null; } };
+  const keep = l => { try { localStorage.setItem("stickyfrog-lang", l); } catch {} };
+  // data-zh holds the Chinese for each piece of text, media/zh the Chinese screens; the English is kept aside to come back to.
+  const texts = [...document.querySelectorAll("[data-zh]")].map(e => [e, e.innerHTML]);
+  const labels = [...document.querySelectorAll("[data-zh-label]")].map(e => [e, e.getAttribute("aria-label")]);
+  const pictures = [...document.querySelectorAll("img[data-zh-alt]")].map(e => [e, e.alt, e.getAttribute("src")]);
+  const title = document.title;
+  function show(lang) {
+    const zh = lang === "zh";
+    if (zh === (document.documentElement.lang !== "en")) return;
+    document.documentElement.lang = zh ? "zh-Hans" : "en";
+    document.title = zh ? "Sticky Frog：每张便利贴，都有自己的本子" : title;
+    for (const [e, en] of texts) e.innerHTML = zh ? e.dataset.zh : en;
+    for (const [e, en] of labels) e.setAttribute("aria-label", zh ? e.dataset.zhLabel : en);
+    for (const [e, en, src] of pictures) { e.alt = zh ? e.dataset.zhAlt : en; e.src = zh ? src.replace("media/en/", "media/zh/") : src; }
+    const b = document.getElementById("lang");
+    b.textContent = zh ? "English" : "中文"; b.lang = zh ? "en" : "zh-Hans";
   }
+  document.getElementById("lang").onclick = () => {
+    const to = document.documentElement.lang === "en" ? "zh" : "en";
+    keep(to);
+    // The other language is longer or shorter: what is being read stays where it is.
+    const at = scrollY > 0 && [...document.querySelectorAll("main [data-zh]")].find(e => e.getBoundingClientRect().bottom > 76);
+    const y = at && at.getBoundingClientRect().top;
+    show(to);
+    if (at) scrollBy({ top: at.getBoundingClientRect().top - y, behavior: "instant" });
+  };
+  // Asked for by the address: remembered as if chosen here, so the next page and a reload keep it.
+  const take = () => {
+    const l = asked();
+    if (l) { keep(l); history.replaceState(null, "", location.pathname + location.search); show(l); }
+  };
+  addEventListener("hashchange", take);
+  // Back to a page the browser kept as it was: the language may have been changed since.
+  addEventListener("pageshow", e => e.persisted && kept() && show(kept()));
+  show(kept()); take();
   // A thin line under the top bar once the page has scrolled.
   const bar = document.getElementById("top");
   addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 8), { passive: true });
