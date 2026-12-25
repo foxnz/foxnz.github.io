@@ -6,9 +6,11 @@
 <title>A note for you · Sticky Frog</title>
 <meta name="robots" content="noindex">
 <meta name="apple-itunes-app" content="app-id=6840811392">
-<!-- The fonts come in when they come: where Google is slow or blocked, the note must not wait for them. -->
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Gaegu:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
+  /* The app's own font files, cut to what a page needs; the text shows at once in the system's font till they are here. */
+  @font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:500 900;font-display:swap}
+  @font-face{font-family:Gaegu;src:url(../fonts/gaegu.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:Gaegu;src:url(../fonts/gaegu-korean.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+A960-A97F,U+AC00-D7FF,U+FF00-FFEF}
   body{margin:0;background:#fdf6d8;color:#111;font-family:Archivo,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
   main{width:min(360px,100% - 32px);text-align:center}
   .from{font-weight:800;font-size:12px;letter-spacing:.06em;opacity:.6;margin-bottom:14px}
@@ -29,7 +31,7 @@
   <a class="open" id="open" href="#">Open in Sticky Frog</a>
   <a class="get" id="get" href="https://apps.apple.com/app/id6840811392">No app yet? Get it free</a>
   <p id="wechat" hidden>Didn't open? Tap ··· at the top right, then open in the browser</p>
-  <p id="line">Sticky Frog · start the hard thing first</p>
+  <p id="line">Sticky Frog · sticky notes for you and your friends</p>
 </main>
 <script>
   // Everything is in the part after "#": it never reaches a server.
@@ -43,10 +45,43 @@
     document.documentElement.lang = "zh-Hans";
     document.title = "送你一张便利贴 · Sticky Frog";
     for (const [id, words] of Object.entries({from: "来自朋友", note: "送你一张便利贴。", open: "在 Sticky Frog 中打开",
-                                              get: "还没有 app？免费下载", wechat: "打不开？点右上角 ···，选择在浏览器打开", line: "Sticky Frog · 先做最难的事"}))
+                                              get: "还没有 app？免费下载", wechat: "打不开？点右上角 ···，选择在浏览器打开", line: "Sticky Frog · 写给自己，也送给朋友"}))
       document.getElementById(id).textContent = words;
   }
-  if (q.get("t")) note.textContent = q.get("t");
+  // As the app shows it (LongText.asRead): boxes for ticks, no signs for headings and marks. In a short note without ticks
+  // or a heading a sign goes only when it is surely a mark; in doubt it stays, as it may be part of a command.
+  const drop = (l, gone) => [...l].filter((_, i) => !gone.has(i)).join("");
+  const sure = l => ["*", "="].reduce((l, k) => {
+    const cs = [...l], gone = new Set(), code = c => c === "/" || /[\p{L}\p{N}]/u.test(c) && c.codePointAt(0) < 0x2e80;
+    let open = -1;
+    for (let i = 0, z; i < cs.length; i = z) {
+      for (z = i; cs[z] === k; z++);
+      if (z === i) { z++; continue; }
+      if (z - i !== 2) continue;
+      const before = cs[i - 1] ?? " ", after = cs[z] ?? " ";
+      if (open >= 0 && /\S/.test(before) && !code(after) && !"([{\"'".includes(after)) { [open, open + 1, i, i + 1].forEach(x => gone.add(x)); open = -1; }
+      else {
+        const starts = /[!-~]/.test(after) && !/[a-z0-9]/i.test(after) ? /[^!-~]|[*=]/.test(before) : !code(before) && !")]}\"'".includes(before);
+        open = /\S/.test(after) && after !== "/" && starts ? i : -1;
+      }
+    }
+    return drop(l, gone);
+  }, l);
+  const page = l => ["*", "="].reduce((l, k) => {
+    const cs = [...l], at = [], gone = new Set();
+    for (let i = 0; i + 1 < cs.length; i++) if (cs[i] === k && cs[i + 1] === k) {
+      if (at.at(-1) === i - 2) at.pop(); else at.push(i); // two together with nothing between are words
+      i++;
+    }
+    for (let i = 0; i + 1 < at.length; i += 2) [at[i], at[i] + 1, at[i + 1], at[i + 1] + 1].forEach(x => gone.add(x));
+    return drop(l, gone);
+  }, l);
+  const read = t => {
+    const ls = t.replace(/\r\n?/g, "\n").split("\n"), size = [...t].reduce((n, c) => n + (/[\s*=]/.test(c) ? 0 : c.codePointAt(0) > 0x2e7f ? 1 : 0.5), 0);
+    const words = size > 80 || ls.length > 8 || ls.some(l => /^(\[[ x]\]|#) /.test(l)) ? page : sure;
+    return ls.map(l => l.startsWith("[ ] ") ? "☐\uFE0E " + words(l.slice(4)) : l.startsWith("[x] ") ? "☑\uFE0E " + words(l.slice(4)) : words(l.replace(/^# /, ""))).join("\n");
+  };
+  if (q.get("t")) note.textContent = read(q.get("t"));
   note.style.background = colors[q.get("c")] || colors.yellow;
   if (["ruled","grid","dots"].includes(q.get("p"))) note.classList.add(q.get("p"));
   if (q.get("f")) document.getElementById("from").textContent = zh ? "来自 " + q.get("f") : "FROM " + q.get("f").toUpperCase();
