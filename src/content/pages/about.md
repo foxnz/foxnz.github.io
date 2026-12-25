@@ -20,7 +20,7 @@ Contact: [itsmingmingzhang@gmail.com](mailto:itsmingmingzhang@gmail.com) · [Lin
 
 ## Projects
 
-- **[JobSquirrel](https://jobsquirrel.nz)**: a desktop app for Mac, Windows and Linux, with a Chrome extension, that saves a job ad in one click into a local job library. Electron, React and TypeScript, with unit and end-to-end tests.
+- **[JobSquirrel](https://jobsquirrel.nz)**: a desktop app for Mac, Windows and Linux, with a Chrome extension, that saves a job ad in one click into a local job library, and a version in the browser. Electron, React and TypeScript, with unit and end-to-end tests.
 - **[Sticky Frog](/stickyfrog/)**: sticky notes in notebooks, for iPhone, iPad, Mac and Apple Watch, with iCloud sync and widgets. Free on the App Store; version 1.2, the one with notebooks, is coming soon.
 - **[Daily Inch](/dailyinch/)**: to-dos, habits and goals in one quiet list, for iPhone, iPad, Mac and Apple Watch. On the App Store from 4 January 2027.
 - **[Lamplight](/lamplight/)**: an AI companion to talk to by text or voice, with a FastAPI backend on AWS and native apps for iPhone, iPad, Apple Watch and Android. In private testing.
